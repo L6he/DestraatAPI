@@ -466,7 +466,7 @@
     "/wadcomments": {
       "get": {
         "tags": [
-          "WADs"
+          "Wadcomments"
         ],
         "description": "",
         "responses": {
@@ -480,7 +480,7 @@
       },
       "post": {
         "tags": [
-          "WADs"
+          "Wadcomments"
         ],
         "description": "",
         "parameters": [
@@ -491,16 +491,16 @@
               "type": "object",
               "properties": {
                 "UserID": {
-                  "example": "any"
+                  "example": "01a187cf-b594-7670-abf9-5db6af95f342"
                 },
                 "WadID": {
-                  "example": "any"
+                  "example": "01a1a598-7f37-77e0-b4fc-20cfa6f3503d"
                 },
                 "WadCommentsTitle": {
-                  "example": "any"
+                  "example": "My Awesome WADcomment"
                 },
                 "WadCommentsContent": {
-                  "example": "any"
+                  "example": "bla bla bla, this is the content"
                 }
               }
             }
@@ -519,7 +519,7 @@
     "/wadcomments/{id}": {
       "get": {
         "tags": [
-          "WADs"
+          "Wadcomments"
         ],
         "description": "",
         "parameters": [
@@ -541,7 +541,7 @@
       },
       "put": {
         "tags": [
-          "WADs"
+          "Wadcomments"
         ],
         "description": "",
         "parameters": [
@@ -558,16 +558,16 @@
               "type": "object",
               "properties": {
                 "WadID": {
-                  "example": "any"
+                  "example": "01a1a598-7f37-77e0-b4fc-20cfa6f3503d"
                 },
                 "UserID": {
-                  "example": "any"
+                  "example": "01a187cf-b594-7670-abf9-5db6af95f342"
                 },
                 "WadCommentsTitle": {
-                  "example": "any"
+                  "example": "My Awesome WADcomment title changed"
                 },
                 "WadCommentsContent": {
-                  "example": "any"
+                  "example": "bla bla bla, this is the content changed for the example"
                 }
               }
             }
@@ -587,7 +587,7 @@
       },
       "delete": {
         "tags": [
-          "WADs"
+          "Wadcomments"
         ],
         "description": "",
         "parameters": [
@@ -1368,6 +1368,82 @@
         "CategoryDescription": {
           "type": "string",
           "example": "Dooooooom 1"
+        }
+      }
+    },
+
+    "Wadcomment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "01a22c9e-bdb2-76d7-80ac-4b588ca7f0ac"
+        },
+        "WadCommentsTitle": {
+          "type": "string",
+          "example": "My Awesome WADcomment"
+        },
+        "WadCommentsContent": {
+          "type": "string",
+          "example": "bla bla bla, this is the content"
+        },
+        "WadID": {
+          "type": "string",
+          "example": "01a1a598-7f37-77e0-b4fc-20cfa6f3503d"
+        },
+        "UserID": {
+          "type": "string",
+          "example": "01a187cf-b594-7670-abf9-5db6af95f342"
+        }
+      },
+      "required": [
+        "WadCommentsTitle",
+        "WadCommentsContent",
+        "WadID",
+        "UserID"
+      ]
+    },
+    "NewWadcomment": {
+      "type": "object",
+      "properties": {
+        "WadCommentsTitle": {
+          "type": "string",
+          "example": "My Awesome WADcomment"
+        },
+        "WadCommentsContent": {
+          "type": "string",
+          "example": "bla bla bla, this is the content"
+        },
+        "WadID": {
+          "type": "string",
+          "example": "01a1a598-7f37-77e0-b4fc-20cfa6f3503d"
+        },
+        "UserID": {
+          "type": "string",
+          "example": "01a187cf-b594-7670-abf9-5db6af95f342"
+        }
+      },
+      "required": [
+        "WadCommentsTitle",
+        "WadCommentsContent",
+        "WadID",
+        "UserID"
+      ]
+    },
+    "WadcommentListItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "01a22c9e-bdb2-76d7-80ac-4b588ca7f0ac"
+        },
+        "WadCommentsTitle": {
+          "type": "string",
+          "example": "My Awesome WADcomment 2"
+        },
+        "WadCommentsContent": {
+          "type": "string",
+          "example": "bla bla bla, this is the content 2"
         }
       }
     },
