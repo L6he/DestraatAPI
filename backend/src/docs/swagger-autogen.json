@@ -465,13 +465,17 @@
     },
     "/wadcomments": {
       "get": {
-        "tags": [
-          "Wadcomments"
-        ],
-        "description": "",
+        "tags": ["Wadcomments"],
+        "description": "Get all Wadcomments",
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "List of all Wadcomments",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/WadcommentListItem"
+              }
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -479,34 +483,25 @@
         }
       },
       "post": {
-        "tags": [
-          "Wadcomments"
-        ],
-        "description": "",
+        "tags": ["Wadcomments"],
+        "description": "Create a new Wadcomment",
         "parameters": [
           {
             "name": "body",
             "in": "body",
+            "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "UserID": {
-                  "example": "01a187cf-b594-7670-abf9-5db6af95f342"
-                },
-                "WadID": {
-                  "example": "01a1a598-7f37-77e0-b4fc-20cfa6f3503d"
-                },
-                "WadCommentsTitle": {
-                  "example": "My Awesome WADcomment"
-                },
-                "WadCommentsContent": {
-                  "example": "bla bla bla, this is the content"
-                }
-              }
+              "$ref": "#/definitions/NewWadcomment"
             }
           }
         ],
         "responses": {
+          "201": {
+            "description": "Wadcomment created",
+            "schema": {
+              "$ref": "#/definitions/Wadcomment"
+            }
+          },
           "400": {
             "description": "Bad Request"
           },
@@ -518,10 +513,8 @@
     },
     "/wadcomments/{id}": {
       "get": {
-        "tags": [
-          "Wadcomments"
-        ],
-        "description": "",
+        "tags": ["Wadcomments"],
+        "description": "Get a specific Wadcomment by ID",
         "parameters": [
           {
             "name": "id",
@@ -532,7 +525,16 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "Wadcomment details",
+            "schema": {
+              "$ref": "#/definitions/Wadcomment"
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
           },
           "500": {
             "description": "Internal Server Error"
@@ -540,10 +542,8 @@
         }
       },
       "put": {
-        "tags": [
-          "Wadcomments"
-        ],
-        "description": "",
+        "tags": ["Wadcomments"],
+        "description": "Update a WWadcomment by ID",
         "parameters": [
           {
             "name": "id",
@@ -554,26 +554,19 @@
           {
             "name": "body",
             "in": "body",
+            "required": true,
             "schema": {
-              "type": "object",
-              "properties": {
-                "WadID": {
-                  "example": "01a1a598-7f37-77e0-b4fc-20cfa6f3503d"
-                },
-                "UserID": {
-                  "example": "01a187cf-b594-7670-abf9-5db6af95f342"
-                },
-                "WadCommentsTitle": {
-                  "example": "My Awesome WADcomment title changed"
-                },
-                "WadCommentsContent": {
-                  "example": "bla bla bla, this is the content changed for the example"
-                }
-              }
+              "$ref": "#/definitions/NewWadcomment"
             }
           }
         ],
         "responses": {
+          "200": {
+            "description": "Wadcomment updated",
+            "schema": {
+              "$ref": "#/definitions/Wadcomment"
+            }
+          },
           "400": {
             "description": "Bad Request"
           },
@@ -586,10 +579,8 @@
         }
       },
       "delete": {
-        "tags": [
-          "Wadcomments"
-        ],
-        "description": "",
+        "tags": ["Wadcomments"],
+        "description": "Delete a Wadcomment",
         "parameters": [
           {
             "name": "id",
@@ -600,7 +591,10 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "Wadcomment deleted"
+          },
+          "404": {
+            "description": "Not Found"
           },
           "500": {
             "description": "Internal Server Error"
@@ -1371,7 +1365,6 @@
         }
       }
     },
-
     "Wadcomment": {
       "type": "object",
       "properties": {
@@ -1394,6 +1387,14 @@
         "UserID": {
           "type": "string",
           "example": "01a187cf-b594-7670-abf9-5db6af95f342"
+        },
+        "createdAt": {
+          "type": "string",
+          "example": "2026-12-01 10:30:00"
+        },
+        "updatedAt": {
+          "type": "string",
+          "example": "2026-12-01 10:30:00"
         }
       },
       "required": [
@@ -1439,11 +1440,11 @@
         },
         "WadCommentsTitle": {
           "type": "string",
-          "example": "My Awesome WADcomment 2"
+          "example": "My Awesome WADcomment"
         },
         "WadCommentsContent": {
           "type": "string",
-          "example": "bla bla bla, this is the content 2"
+          "example": "bla bla bla, this is the content"
         }
       }
     },
