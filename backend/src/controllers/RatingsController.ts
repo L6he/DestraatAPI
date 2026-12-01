@@ -106,6 +106,25 @@ const RatingsController = {
         return res.status(200).send(rating);
     },
 
+    async deleteById(req: express.Request, res: express.Response) {
+        const ratingID = req.params.id as string;
+        if (!ratingID) {
+            return res.status(400).send({
+                error: "Rating ID is required."
+            });
+        }
+
+        const rating = await db.ratings.findByPk(ratingID);
+        if (!rating) {
+            return res.status(404).send({
+                error: `Rating not found with ID ${ratingID}`
+            });
+        }
+
+        await rating.destroy();
+        return res.sendStatus(204);
+    },
+
     async getRating(req: express.Request, res: express.Response) {
         const ratingID = req.params.id as string;
         const rating = await db.ratings.findByPk(ratingID);

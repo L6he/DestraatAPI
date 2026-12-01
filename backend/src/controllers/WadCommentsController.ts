@@ -92,7 +92,6 @@ const WadCommentsController = {
         .status(201).send(modifiedWadComment);
     },
     
-    
     async deleteByID(req: express.Request, res: express.Response) {
         const wadCommentToBeDeleted = await WadCommentsController.getWadComment(req, res);
         if (!wadCommentToBeDeleted) {

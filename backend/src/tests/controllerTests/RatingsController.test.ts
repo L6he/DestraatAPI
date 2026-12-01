@@ -208,6 +208,48 @@ describe("RatingsController", () => {
         expect(res.status).toHaveBeenCalledWith(404);
     });
 
+    it("deletes an existing rating by ID with status 204", async () => {
+        const rating = { destroy: vi.fn().mockResolvedValue(undefined) };
+        mocks.findRatingByPk.mockResolvedValue(rating);
+        const req = { params: { id: "rating-id" } } as unknown as Request;
+        const res = {
+            sendStatus: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.deleteById(req, res);
+
+        expect(mocks.findRatingByPk).toHaveBeenCalledWith("rating-id");
+        expect(rating.destroy).toHaveBeenCalledOnce();
+        expect(res.sendStatus).toHaveBeenCalledWith(204);
+    });
+
+    it("returns 404 when deleting a rating that does not exist", async () => {
+        mocks.findRatingByPk.mockResolvedValue(null);
+        const req = { params: { id: "missing-rating-id" } } as unknown as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.deleteById(req, res);
+
+        expect(mocks.findRatingByPk).toHaveBeenCalledWith("missing-rating-id");
+        expect(res.status).toHaveBeenCalledWith(404);
+    });
+
+    it("returns 400 when deleting without a rating ID", async () => {
+        const req = { params: {} } as unknown as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.deleteById(req, res);
+
+        expect(res.status).toHaveBeenCalledWith(400);
+        expect(mocks.findRatingByPk).not.toHaveBeenCalled();
+    });
+
     it.each([undefined, {}, { RatingValue: 0 }, { RatingValue: 6 }, { RatingValue: 4.5 }])(
         "returns 400 for an invalid rating update: %s",
         async (body) => {
