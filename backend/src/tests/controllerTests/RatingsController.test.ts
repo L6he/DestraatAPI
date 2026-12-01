@@ -165,6 +165,68 @@ describe("RatingsController", () => {
         expect(res.status).toHaveBeenCalledWith(404);
     });
 
+    it("updates an existing rating value by ID", async () => {
+        const rating = {
+            id: "rating-id",
+            RatingValue: 4,
+            UserID: "user-id",
+            WadID: "wad-id",
+            update: vi.fn().mockImplementation(async (values) => Object.assign(rating, values))
+        };
+        mocks.findRatingByPk.mockResolvedValue(rating);
+        const req = {
+            params: { id: "rating-id" },
+            body: { RatingValue: 5 }
+        } as unknown as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.modifyByID(req, res);
+
+        expect(mocks.findRatingByPk).toHaveBeenCalledWith("rating-id");
+        expect(rating.update).toHaveBeenCalledWith({ RatingValue: 5 });
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.send).toHaveBeenCalledWith(rating);
+    });
+
+    it("returns 404 when modifying a rating that does not exist", async () => {
+        mocks.findRatingByPk.mockResolvedValue(null);
+        const req = {
+            params: { id: "missing-rating-id" },
+            body: { RatingValue: 5 }
+        } as unknown as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.modifyByID(req, res);
+
+        expect(mocks.findRatingByPk).toHaveBeenCalledWith("missing-rating-id");
+        expect(res.status).toHaveBeenCalledWith(404);
+    });
+
+    it.each([undefined, {}, { RatingValue: 0 }, { RatingValue: 6 }, { RatingValue: 4.5 }])(
+        "returns 400 for an invalid rating update: %s",
+        async (body) => {
+            const req = {
+                params: { id: "rating-id" },
+                body
+            } as unknown as Request;
+            const res = {
+                status: vi.fn().mockReturnThis(),
+                send: vi.fn().mockReturnThis()
+            } as unknown as Response;
+
+            await RatingsController.modifyByID(req, res);
+
+            expect(res.status).toHaveBeenCalledWith(400);
+            expect(mocks.findRatingByPk).not.toHaveBeenCalled();
+        }
+    );
+
     it("creates and returns a rating when the data and WAD are valid", async () => {
         const rating = {
             id: "rating-id",

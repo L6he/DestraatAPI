@@ -54,7 +54,6 @@ const RatingsController = {
     async getByID(req: express.Request, res: express.Response) {
         return RatingsController.getRating(req, res);
     },
-    
     async getByWadId(req: express.Request, res: express.Response) {
         const wadId = req.params.wadId as string;
         const ratings = await db.ratings.findAll({
@@ -70,7 +69,6 @@ const RatingsController = {
             }))
         );
     },
-
     async getByUserID(req: express.Request, res: express.Response) {
         const userId = req.params.userId as string;
         const ratings = await db.ratings.findAll({
@@ -85,6 +83,27 @@ const RatingsController = {
                 WadID
             }))
         );
+    },
+
+     async modifyByID(req: express.Request, res: express.Response) {
+        const ratingID = req.params.id as string;
+        const { RatingValue } = req.body ?? {};
+
+        if (!ratingID || !Number.isInteger(RatingValue) || RatingValue < 1 || RatingValue > 5) {
+            return res.status(400).send({
+                error: "RatingValue (1-5) is required."
+            });
+        }
+
+        const rating = await db.ratings.findByPk(ratingID);
+        if (!rating) {
+            return res.status(404).send({
+                error: `Rating not found with ID ${ratingID}`
+            });
+        }
+
+        await rating.update({ RatingValue });
+        return res.status(200).send(rating);
     },
 
     async getRating(req: express.Request, res: express.Response) {

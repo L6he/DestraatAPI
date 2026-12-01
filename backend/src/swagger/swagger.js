@@ -103,6 +103,9 @@ const doc = {
             $RatingValue: 4,
             $UserID: "01a17d83-59cc-74da-9241-360eb490ed56",
             $WadID: "01a1da2e-742a-70c8-95a4-d93b27b117ba"
+        },
+        RatingValueUpdate: {
+            $RatingValue: 4
         }
     }
 };

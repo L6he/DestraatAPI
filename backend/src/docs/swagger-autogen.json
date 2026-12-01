@@ -1225,6 +1225,51 @@
             "description": "Internal Server Error"
           }
         }
+      },
+      "put": {
+        "tags": [
+          "Ratings"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RatingValueUpdate"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rating updated",
+            "schema": {
+              "$ref": "#/definitions/Rating"
+            }
+          },
+          "400": {
+            "description": "Invalid rating value",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "Rating not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
       }
     }
   },
@@ -1633,6 +1678,18 @@
         "RatingValue",
         "UserID",
         "WadID"
+      ]
+    },
+    "RatingValueUpdate": {
+      "type": "object",
+      "properties": {
+        "RatingValue": {
+          "type": "number",
+          "example": 4
+        }
+      },
+      "required": [
+        "RatingValue"
       ]
     }
   }
