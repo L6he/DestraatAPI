@@ -8,7 +8,7 @@
 }
 @font-face {
     font-family: 'Amazdoomleft2';
-    src: url('../assets/fonts/amaz-doom-font/Amazdoomleft2-WqzA.ttf') format('truetype');
+    src: url('../assets/fonts/amaz-doom-font/Amazdoomleftoutline-aAB5.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
 }
@@ -62,7 +62,7 @@ header h1 {
     grid-column: 2;
     justify-self: center;
     margin: 0;
-    font-family: 'Amazdoomleft2', sans-serif;
+    font-family: 'Amazdoomleft', sans-serif;
     font-size: 56px;
 }
 
@@ -90,12 +90,13 @@ nav a:hover {
 
 h1 {
     color: var(--accent);
-    font-family: 'Amazdoomleft', sans-serif;
+    /* font-family: 'Amazdoomleft', sans-serif; */
     font-size: 60px;
+
 }
 h2 {
     color: var(--accent);
-    font-family: 'Amazdoomleft', sans-serif;
+    /* font-family: 'Amazdoomleft', sans-serif; */
     font-size: 40px;
 }
 p {
