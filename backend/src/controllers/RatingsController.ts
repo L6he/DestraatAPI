@@ -71,6 +71,22 @@ const RatingsController = {
         );
     },
 
+    async getByUserID(req: express.Request, res: express.Response) {
+        const userId = req.params.userId as string;
+        const ratings = await db.ratings.findAll({
+            where: { UserID: userId }
+        });
+
+        return res.status(200).send(
+            ratings.map(({ id, RatingValue, UserID, WadID }) => ({
+                id,
+                RatingValue,
+                UserID,
+                WadID
+            }))
+        );
+    },
+
     async getRating(req: express.Request, res: express.Response) {
         const ratingID = req.params.id as string;
         const rating = await db.ratings.findByPk(ratingID);

@@ -25,6 +25,19 @@ router.get("/wad/:wadId", (req, res, next) => {
     next();
 }, RatingsController.getByWadId);
 
+router.get("/user/:userId", (req, res, next) => {
+    /* #swagger.parameters['userId'] = {
+        in: 'path',
+        required: true,
+        type: 'string'
+    } */
+    /* #swagger.responses[200] = {
+        description: 'Ratings for the specified user',
+        schema: [{ $ref: '#/definitions/Rating' }]
+    } */
+    next();
+}, RatingsController.getByUserID);
+
 router.get("/:id", (req, res, next) => {
     /* #swagger.responses[200] = {
         description: 'Rating details',

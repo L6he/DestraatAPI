@@ -78,6 +78,38 @@ describe("RatingsController", () => {
         expect(res.send).toHaveBeenCalledWith([]);
     });
 
+    it("returns all ratings for a user with status 200", async () => {
+        const ratings = [
+            { id: "rating-id", RatingValue: 4, UserID: "user-id", WadID: "wad-id" }
+        ];
+        mocks.findAll.mockResolvedValue(ratings);
+        const req = { params: { userId: "user-id" } } as unknown as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.getByUserID(req, res);
+
+        expect(mocks.findAll).toHaveBeenCalledWith({ where: { UserID: "user-id" } });
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.send).toHaveBeenCalledWith(ratings);
+    });
+
+    it("returns an empty list when a user has no ratings", async () => {
+        mocks.findAll.mockResolvedValue([]);
+        const req = { params: { userId: "user-id" } } as unknown as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.getByUserID(req, res);
+
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.send).toHaveBeenCalledWith([]);
+    });
+
     it("returns a rating by ID with status 200", async () => {
         const rating = {
             id: "rating-id",
