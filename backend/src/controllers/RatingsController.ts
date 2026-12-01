@@ -50,8 +50,25 @@ const RatingsController = {
             }))
         )
     },
+    
     async getByID(req: express.Request, res: express.Response) {
         return RatingsController.getRating(req, res);
+    },
+    
+    async getByWadId(req: express.Request, res: express.Response) {
+        const wadId = req.params.wadId as string;
+        const ratings = await db.ratings.findAll({
+            where: { WadID: wadId }
+        });
+
+        return res.status(200).send(
+            ratings.map(({ id, RatingValue, UserID, WadID }) => ({
+                id,
+                RatingValue,
+                UserID,
+                WadID
+            }))
+        );
     },
 
     async getRating(req: express.Request, res: express.Response) {

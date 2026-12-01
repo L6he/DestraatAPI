@@ -46,6 +46,38 @@ describe("RatingsController", () => {
         expect(res.send).toHaveBeenCalledWith(ratings);
     });
 
+    it("returns all ratings for a WAD with status 200", async () => {
+        const ratings = [
+            { id: "rating-id", RatingValue: 4, UserID: "user-id", WadID: "wad-id" }
+        ];
+        mocks.findAll.mockResolvedValue(ratings);
+        const req = { params: { wadId: "wad-id" } } as unknown as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.getByWadId(req, res);
+
+        expect(mocks.findAll).toHaveBeenCalledWith({ where: { WadID: "wad-id" } });
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.send).toHaveBeenCalledWith(ratings);
+    });
+
+    it("returns an empty list when a WAD has no ratings", async () => {
+        mocks.findAll.mockResolvedValue([]);
+        const req = { params: { wadId: "wad-id" } } as unknown as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.getByWadId(req, res);
+
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.send).toHaveBeenCalledWith([]);
+    });
+
     it("returns a rating by ID with status 200", async () => {
         const rating = {
             id: "rating-id",
