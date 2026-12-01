@@ -1104,6 +1104,26 @@
       }
     },
     "/ratings/": {
+      "get": {
+        "tags": [
+          "Ratings"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "List of all ratings",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Rating"
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
       "post": {
         "tags": [
           "Ratings"

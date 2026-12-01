@@ -4,6 +4,14 @@ import RatingsController from "../controllers/RatingsController.ts";
 
 const router = express.Router();
 
+router.get("/", (req, res, next) => {
+    /* #swagger.responses[200] = {
+        description: 'List of all ratings',
+        schema: [{ $ref: '#/definitions/Rating' }]
+    } */
+    next();
+}, RatingsController.getAll);
+
 router.post("/", (req, res, next) => {
     /* #swagger.parameters['body'] = {
         in: 'body',

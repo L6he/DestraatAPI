@@ -39,7 +39,18 @@ const RatingsController = {
         return res
         .location(`${Utilities.getBaseURL(req)}/ratings/${result.id}`)
         .sendStatus(201);
-    }
+    },
+    async getAll(req: express.Request, res: express.Response) {
+        const ratings = await db.ratings.findAll();
+        return res.status(200).send(
+            ratings.map(({ id, RatingValue, UserID, WadID }) => ({
+                id,
+                RatingValue,
+                UserID,
+                WadID
+            }))
+        );
+    },
 };
 
 export default RatingsController;

@@ -3,7 +3,8 @@ import type { Request, Response } from "express";
 
 const mocks = vi.hoisted(() => ({
     findByPk: vi.fn(),
-    create: vi.fn()
+    create: vi.fn(),
+    findAll: vi.fn()
 }));
 
 vi.mock("../../db.ts", () => ({
@@ -12,7 +13,8 @@ vi.mock("../../db.ts", () => ({
             findByPk: mocks.findByPk
         },
         ratings: {
-            create: mocks.create
+            create: mocks.create,
+            findAll: mocks.findAll
         }
     }
 }));
@@ -22,6 +24,24 @@ import RatingsController from "../../controllers/RatingsController.ts";
 describe("RatingsController", () => {
     beforeEach(() => {
         vi.clearAllMocks();
+    });
+
+    it("returns all ratings with status 200", async () => {
+        const ratings = [
+            { id: "rating-id", RatingValue: 4, UserID: "user-id", WadID: "wad-id" }
+        ];
+        mocks.findAll.mockResolvedValue(ratings);
+        const req = {} as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.getAll(req, res);
+
+        expect(mocks.findAll).toHaveBeenCalledOnce();
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.send).toHaveBeenCalledWith(ratings);
     });
 
     it("creates and returns a rating when the data and WAD are valid", async () => {
@@ -35,6 +55,8 @@ describe("RatingsController", () => {
         mocks.create.mockResolvedValue(rating);
 
         const req = {
+            protocol: "http",
+            get: vi.fn(() => "localhost:8080"),
             body: {
                 RatingValue: 4,
                 UserID: "user-id",
@@ -42,8 +64,8 @@ describe("RatingsController", () => {
             }
         } as Request;
         const res = {
-            status: vi.fn().mockReturnThis(),
-            send: vi.fn().mockReturnThis()
+            location: vi.fn().mockReturnThis(),
+            sendStatus: vi.fn().mockReturnThis()
         } as unknown as Response;
 
         await RatingsController.create(req, res);
@@ -54,8 +76,8 @@ describe("RatingsController", () => {
             UserID: "user-id",
             WadID: "wad-id"
         }));
-        expect(res.status).toHaveBeenCalledWith(201);
-        expect(res.send).toHaveBeenCalledWith(rating);
+        expect(res.location).toHaveBeenCalledWith("http://localhost:8080/ratings/rating-id");
+        expect(res.sendStatus).toHaveBeenCalledWith(201);
     });
 
     it.each([
