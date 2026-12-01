@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Request, Response } from "express";
 
 const mocks = vi.hoisted(() => ({
-    findByPk: vi.fn(),
+    findWadByPk: vi.fn(),
+    findRatingByPk: vi.fn(),
     create: vi.fn(),
     findAll: vi.fn()
 }));
@@ -10,9 +11,10 @@ const mocks = vi.hoisted(() => ({
 vi.mock("../../db.ts", () => ({
     db: {
         wads: {
-            findByPk: mocks.findByPk
+            findByPk: mocks.findWadByPk
         },
         ratings: {
+            findByPk: mocks.findRatingByPk,
             create: mocks.create,
             findAll: mocks.findAll
         }
@@ -44,6 +46,61 @@ describe("RatingsController", () => {
         expect(res.send).toHaveBeenCalledWith(ratings);
     });
 
+    it("returns a rating by ID with status 200", async () => {
+        const rating = {
+            id: "rating-id",
+            RatingValue: 4,
+            UserID: "user-id",
+            WadID: "wad-id"
+        };
+        mocks.findRatingByPk.mockResolvedValue(rating);
+        const req = { params: { id: "rating-id" } } as unknown as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.getByID(req, res);
+
+        expect(mocks.findRatingByPk).toHaveBeenCalledWith("rating-id");
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.send).toHaveBeenCalledWith(rating);
+    });
+
+    it("returns a rating through getRating with status 200", async () => {
+        const rating = {
+            id: "rating-id",
+            RatingValue: 4,
+            UserID: "user-id",
+            WadID: "wad-id"
+        };
+        mocks.findRatingByPk.mockResolvedValue(rating);
+        const req = { params: { id: "rating-id" } } as unknown as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.getRating(req, res);
+
+        expect(mocks.findRatingByPk).toHaveBeenCalledWith("rating-id");
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.send).toHaveBeenCalledWith(rating);
+    });
+
+    it("returns 404 when the rating ID does not exist", async () => {
+        mocks.findRatingByPk.mockResolvedValue(null);
+        const req = { params: { id: "missing-rating-id" } } as unknown as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.getByID(req, res);
+
+        expect(res.status).toHaveBeenCalledWith(404);
+    });
+
     it("creates and returns a rating when the data and WAD are valid", async () => {
         const rating = {
             id: "rating-id",
@@ -51,7 +108,7 @@ describe("RatingsController", () => {
             UserID: "user-id",
             WadID: "wad-id"
         };
-        mocks.findByPk.mockResolvedValue({ id: "wad-id" });
+        mocks.findWadByPk.mockResolvedValue({ id: "wad-id" });
         mocks.create.mockResolvedValue(rating);
 
         const req = {
@@ -62,7 +119,7 @@ describe("RatingsController", () => {
                 UserID: "user-id",
                 WadID: "wad-id"
             }
-        } as Request;
+        } as unknown as Request;
         const res = {
             location: vi.fn().mockReturnThis(),
             sendStatus: vi.fn().mockReturnThis()
@@ -70,7 +127,7 @@ describe("RatingsController", () => {
 
         await RatingsController.create(req, res);
 
-        expect(mocks.findByPk).toHaveBeenCalledWith("wad-id");
+        expect(mocks.findWadByPk).toHaveBeenCalledWith("wad-id");
         expect(mocks.create).toHaveBeenCalledWith(expect.objectContaining({
             RatingValue: 4,
             UserID: "user-id",
@@ -95,12 +152,12 @@ describe("RatingsController", () => {
         await RatingsController.create(req, res);
 
         expect(res.status).toHaveBeenCalledWith(400);
-        expect(mocks.findByPk).not.toHaveBeenCalled();
+        expect(mocks.findWadByPk).not.toHaveBeenCalled();
         expect(mocks.create).not.toHaveBeenCalled();
     });
 
     it("returns 404 when the requested WAD does not exist", async () => {
-        mocks.findByPk.mockResolvedValue(null);
+        mocks.findWadByPk.mockResolvedValue(null);
         const req = {
             body: {
                 RatingValue: 4,
@@ -116,6 +173,7 @@ describe("RatingsController", () => {
         await RatingsController.create(req, res);
 
         expect(res.status).toHaveBeenCalledWith(404);
+        expect(mocks.findWadByPk).toHaveBeenCalledWith("missing-wad-id");
         expect(mocks.create).not.toHaveBeenCalled();
     });
 });

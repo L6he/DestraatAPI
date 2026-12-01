@@ -2,7 +2,6 @@ import express from "express";
 import { db } from "../db.ts";
 import { v7 as uuidv7 } from "uuid";
 import Utilities from "./Utilities.ts";
-import type { Rating } from "../models/Rating.ts";
 
 const RatingsController = {
     async create(req: express.Request, res: express.Response) {
@@ -49,8 +48,23 @@ const RatingsController = {
                 UserID,
                 WadID
             }))
-        );
+        )
     },
-};
+    async getByID(req: express.Request, res: express.Response) {
+        return RatingsController.getRating(req, res);
+    },
+
+    async getRating(req: express.Request, res: express.Response) {
+        const ratingID = req.params.id as string;
+        const rating = await db.ratings.findByPk(ratingID);
+        if (!rating) {
+            return res.status(404).send({
+                error: `Rating not found with ID ${ratingID}`
+            });
+        }
+
+        return res.status(200).send(rating);
+    }
+}
 
 export default RatingsController;

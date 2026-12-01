@@ -12,6 +12,18 @@ router.get("/", (req, res, next) => {
     next();
 }, RatingsController.getAll);
 
+router.get("/:id", (req, res, next) => {
+    /* #swagger.responses[200] = {
+        description: 'Rating details',
+        schema: { $ref: '#/definitions/Rating' }
+    } */
+    /* #swagger.responses[404] = {
+        description: 'Rating not found',
+        schema: { $ref: '#/definitions/ErrorResponse' }
+    } */
+    next();
+}, RatingsController.getRating);
+
 router.post("/", (req, res, next) => {
     /* #swagger.parameters['body'] = {
         in: 'body',

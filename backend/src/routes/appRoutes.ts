@@ -10,6 +10,7 @@ import OwnershipsController from "../controllers/OwnershipsController.ts";
 import CommentsController from "../controllers/CommentsController.ts";
 import WadCommentsController from "../controllers/WadCommentsController.ts";
 import checkRequestBody from "../controllers/middleware/checkRequestBody.ts";
+import RatingsController from "../controllers/RatingsController.ts";
 
 export default (app: express.Express): void => {
     
