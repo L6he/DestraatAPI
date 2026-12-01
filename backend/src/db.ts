@@ -9,6 +9,7 @@ import OwnershipModel from "./models/Ownership.ts";
 import CommentModel from "./models/Comment.ts";
 import WadCommentsModel from "./models/WadComments.ts";
 import CategoryModel from "./models/Category.ts";
+import RatingModel from "./models/Rating.ts";
 
 //sequelizei andmebaasi ühendusanddmed
 const sequelize = new Sequelize({
@@ -40,6 +41,7 @@ const _Comment = CommentModel(sequelize);
 const _Credential = CredentialModel(sequelize);
 const _WadComments = WadCommentsModel(sequelize);
 const _Category = CategoryModel(sequelize);
+const _Rating = RatingModel(sequelize);
 
 //andmebaasi instants ja seostused
 _User.hasMany(_Ownership, {foreignKey: "UserID"});
@@ -54,6 +56,7 @@ const db = {
     wads: _Wad,
     wadcomments: _WadComments,
     categories: _Category,
+    ratings: _Rating,
 }; //compile with npx tsx db.ts
 
 //sünkroonmeetod

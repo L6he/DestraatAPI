@@ -1,0 +1,45 @@
+import express from "express";
+import { db } from "../db.ts";
+import { v7 as uuidv7 } from "uuid";
+import Utilities from "./Utilities.ts";
+import type { Rating } from "../models/Rating.ts";
+
+const RatingsController = {
+    async create(req: express.Request, res: express.Response) {
+        const { RatingValue, UserID, WadID } = req.body ?? {};
+
+        if (
+            !Number.isInteger(RatingValue) ||
+            RatingValue < 1 ||
+            RatingValue > 5 ||
+            typeof UserID !== "string" ||
+            !UserID.trim() ||
+            typeof WadID !== "string" ||
+            !WadID.trim()
+        ) {
+            return res.status(400).send({
+                error: "RatingValue (1-5), UserID, and WadID are required."
+            });
+        }
+
+        const wad = await db.wads.findByPk(WadID);
+        if (!wad) {
+            return res.status(404).send({
+                error: `Wad not found with this ID: ${WadID}`
+            });
+        }
+
+        const result = await db.ratings.create({
+            id: uuidv7(),
+            RatingValue,
+            UserID,
+            WadID
+        });
+
+        return res
+        .location(`${Utilities.getBaseURL(req)}/ratings/${result.id}`)
+        .sendStatus(201);
+    }
+};
+
+export default RatingsController;

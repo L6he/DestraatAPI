@@ -12,7 +12,8 @@ const doc = {
     tags: [
         {name: 'WADs'}, 
         {name: 'Users'},
-        {name: 'Categories'}
+        {name: 'Categories'},
+        {name: 'Ratings'}
     ],
     definitions: {
         Wad: {
@@ -89,6 +90,19 @@ const doc = {
         },
         ErrorResponse: {
             error: "Error message"
+        },
+        Rating: {
+            id: "01a1da2e-742a-70c8-95a4-d93b27b117ba",
+            RatingValue: 4,
+            UserID: "01a17d83-59cc-74da-9241-360eb490ed56",
+            WadID: "01a1da2e-742a-70c8-95a4-d93b27b117ba",
+            createdAt: "2026-11-14 13:10:39",
+            updatedAt: "2026-11-14 13:10:39"
+        },
+        NewRating: {
+            $RatingValue: 4,
+            $UserID: "01a17d83-59cc-74da-9241-360eb490ed56",
+            $WadID: "01a1da2e-742a-70c8-95a4-d93b27b117ba"
         }
     }
 };

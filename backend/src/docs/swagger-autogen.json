@@ -16,6 +16,9 @@
     },
     {
       "name": "Categories"
+    },
+    {
+      "name": "Ratings"
     }
   ],
   "schemes": [
@@ -1099,6 +1102,47 @@
           }
         }
       }
+    },
+    "/ratings/": {
+      "post": {
+        "tags": [
+          "Ratings"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/NewRating"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Rating created",
+            "schema": {
+              "$ref": "#/definitions/Rating"
+            }
+          },
+          "400": {
+            "description": "Invalid request body",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "WAD not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
     }
   },
   "definitions": {
@@ -1456,6 +1500,57 @@
           "example": "Error message"
         }
       }
+    },
+    "Rating": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "01a1da2e-742a-70c8-95a4-d93b27b117ba"
+        },
+        "RatingValue": {
+          "type": "number",
+          "example": 4
+        },
+        "UserID": {
+          "type": "string",
+          "example": "01a17d83-59cc-74da-9241-360eb490ed56"
+        },
+        "WadID": {
+          "type": "string",
+          "example": "01a1da2e-742a-70c8-95a4-d93b27b117ba"
+        },
+        "createdAt": {
+          "type": "string",
+          "example": "2026-11-14 13:10:39"
+        },
+        "updatedAt": {
+          "type": "string",
+          "example": "2026-11-14 13:10:39"
+        }
+      }
+    },
+    "NewRating": {
+      "type": "object",
+      "properties": {
+        "RatingValue": {
+          "type": "number",
+          "example": 4
+        },
+        "UserID": {
+          "type": "string",
+          "example": "01a17d83-59cc-74da-9241-360eb490ed56"
+        },
+        "WadID": {
+          "type": "string",
+          "example": "01a1da2e-742a-70c8-95a4-d93b27b117ba"
+        }
+      },
+      "required": [
+        "RatingValue",
+        "UserID",
+        "WadID"
+      ]
     }
   }
 }
