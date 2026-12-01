@@ -69,6 +69,7 @@ const RatingsController = {
             }))
         );
     },
+
     async getByUserID(req: express.Request, res: express.Response) {
         const userId = req.params.userId as string;
         const ratings = await db.ratings.findAll({
@@ -123,6 +124,27 @@ const RatingsController = {
 
         await rating.destroy();
         return res.sendStatus(204);
+    },
+
+    async getAverageByWadId(req: express.Request, res: express.Response) {
+        const wadId = req.params.wadId as string;
+        const ratings = await db.ratings.findAll({
+            where: { WadID: wadId },
+            attributes: ["RatingValue"]
+        });
+
+        const ratingCount = ratings.length;
+        const total = ratings.reduce(
+            (sum, rating) => sum + rating.RatingValue,
+            0
+        );
+        const averageRating = ratingCount === 0 ? 0 : total / ratingCount;
+
+        return res.status(200).send({
+            WadID: wadId,
+            averageRating,
+            ratingCount
+        });
     },
 
     async getRating(req: express.Request, res: express.Response) {

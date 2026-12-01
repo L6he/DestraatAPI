@@ -13,27 +13,6 @@ router.get("/", (req, res, next) => {
     next();
 }, RatingsController.getAll);
 
-router.post("/", (req, res, next) => {
-    /* #swagger.parameters['body'] = {
-        in: 'body',
-        required: true,
-        schema: { $ref: '#/definitions/NewRating' }
-    } */
-    /* #swagger.responses[201] = {
-        description: 'Rating created',
-        schema: { $ref: '#/definitions/Rating' }
-    } */
-    /* #swagger.responses[400] = {
-        description: 'Invalid request body',
-        schema: { $ref: '#/definitions/ErrorResponse' }
-    } */
-    /* #swagger.responses[404] = {
-        description: 'WAD not found',
-        schema: { $ref: '#/definitions/ErrorResponse' }
-    } */
-    next();
-}, checkRequestBody, RatingsController.create);
-
 router.get("/wad/:wadId", (req, res, next) => {
     /* #swagger.parameters['wadId'] = {
         in: 'path',
@@ -46,6 +25,23 @@ router.get("/wad/:wadId", (req, res, next) => {
     } */
     next();
 }, RatingsController.getByWadId);
+
+router.get("/wad/:wadId/average", (req, res, next) => {
+    /* #swagger.parameters['wadId'] = {
+        in: 'path',
+        required: true,
+        type: 'string'
+    } */
+    /* #swagger.responses[200] = {
+        description: 'Average rating for the specified WAD',
+        schema: {
+            WadID: 'string',
+            averageRating: 4.5,
+            ratingCount: 2
+        }
+    } */
+    next();
+}, RatingsController.getAverageByWadId);
 
 router.get("/user/:userId", (req, res, next) => {
     /* #swagger.parameters['userId'] = {
@@ -71,6 +67,28 @@ router.get("/:id", (req, res, next) => {
     } */
     next();
 }, RatingsController.getRating);
+
+router.post("/", (req, res, next) => {
+    /* #swagger.parameters['body'] = {
+        in: 'body',
+        required: true,
+        schema: { $ref: '#/definitions/NewRating' }
+    } */
+    /* #swagger.responses[201] = {
+        description: 'Rating created',
+        schema: { $ref: '#/definitions/Rating' }
+    } */
+    /* #swagger.responses[400] = {
+        description: 'Invalid request body',
+        schema: { $ref: '#/definitions/ErrorResponse' }
+    } */
+    /* #swagger.responses[404] = {
+        description: 'WAD not found',
+        schema: { $ref: '#/definitions/ErrorResponse' }
+    } */
+    next();
+}, checkRequestBody, RatingsController.create);
+
 
 router.put("/:id", (req, res, next) => {
     /* #swagger.parameters['body'] = {

@@ -78,6 +78,50 @@ describe("RatingsController", () => {
         expect(res.send).toHaveBeenCalledWith([]);
     });
 
+    it("returns the average rating for a WAD", async () => {
+        mocks.findAll.mockResolvedValue([
+            { RatingValue: 4 },
+            { RatingValue: 5 },
+            { RatingValue: 3 }
+        ]);
+        const req = { params: { wadId: "wad-id" } } as unknown as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.getAverageByWadId(req, res);
+
+        expect(mocks.findAll).toHaveBeenCalledWith({
+            where: { WadID: "wad-id" },
+            attributes: ["RatingValue"]
+        });
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.send).toHaveBeenCalledWith({
+            WadID: "wad-id",
+            averageRating: 4,
+            ratingCount: 3
+        });
+    });
+
+    it("returns zero when a WAD has no ratings", async () => {
+        mocks.findAll.mockResolvedValue([]);
+        const req = { params: { wadId: "wad-id" } } as unknown as Request;
+        const res = {
+            status: vi.fn().mockReturnThis(),
+            send: vi.fn().mockReturnThis()
+        } as unknown as Response;
+
+        await RatingsController.getAverageByWadId(req, res);
+
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.send).toHaveBeenCalledWith({
+            WadID: "wad-id",
+            averageRating: 0,
+            ratingCount: 0
+        });
+    });
+
     it("returns all ratings for a user with status 200", async () => {
         const ratings = [
             { id: "rating-id", RatingValue: 4, UserID: "user-id", WadID: "wad-id" }
