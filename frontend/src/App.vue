@@ -10,6 +10,7 @@ const { user, logout } = useAuth()
 
       <nav class="navbar navbar-expand navbar-dark bg-dark">
         <a class="navbar brand text-light" href="../">Destraat</a>
+       <!-- <h1 class="gradient-text">DESTRAAT</h1>--> <!-- moved for styling -->
 
         <!-- validate that user is logged in here, block off any routerlinks that unlogged in user shouldn't have access to -->
         <div class="navbar-nav">
@@ -31,7 +32,7 @@ const { user, logout } = useAuth()
 </svg></RouterLink><!-- guest only -->
       </nav>
       
-      <h1 class="gradient-text">DESTRAAT</h1> <!-- moved for styling -->
+      
     </header>
 
     <main>
