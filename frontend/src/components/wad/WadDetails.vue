@@ -1,20 +1,20 @@
 <script setup lang="ts">
 import {ref, watch} from "vue";
 import { wadsServices } from "@/services/wadsServices";
-import type {Wad} from "../../types/Wad";
+import type { Wad } from "../../types/Wad";
 
 const props = defineProps<{
     wadId: string
-}>();
+}>()
 
-const wad = ref<Wad | null>(null);
-const error = ref("");
-const loading = ref(false);
+const wad = ref<Wad | null>(null)
+const error = ref("")
+const loading = ref(false)
 
-async function loadWad(id:string) {
-    wad.value = null;
-    loading.value = true;
-    error.value = "";
+async function loadWad(id: string) {
+    wad.value = null
+    loading.value = true
+    error.value = ""
 
     try {
         wad.value = await wadsServices.getByID(id);

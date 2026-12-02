@@ -1,30 +1,27 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { createRouter, createWebHistory } from "vue-router";
 import { useAuth } from "@/composables/useAuth.ts";
-
-import WadsView from "./views/WadsView.vue";
-// teiste vaadete impordid käivad siia ka
-
-const { user, logout } = useAuth();
+const { user, logout } = useAuth()
 </script>
 
 <template>
   <div>
+
     <header>
+
       <nav class="navbar navbar-expand navbar-dark bg-dark">
         <a class="navbar brand text-light" href="../">Destraat</a>
 
         <!-- validate that user is logged in here, block off any routerlinks that unlogged in user shouldn't have access to -->
+        <div class="navbar-nav">
+          <RouterLink id="RL_Wads" class="nav-link" to="/wads">Wads</RouterLink> <!-- admin access only -->
+          
+          <!-- /catalog endpoint for the users to see, /wads with no edit, delete or create -->
 
-        <RouterLink id="RL_Wads" class="nav-link" to="/wads">Wads</RouterLink> <!-- admin access only -->
-        
-        <!-- /catalog endpoint for the users to see, /wads with no edit, delete or create -->
+          <RouterLink id="RL_Users" class="nav-link" to="/users">Users</RouterLink><!-- admin has access to /users routerlink -->
+        </div>
 
-        <RouterLink id="RL_Users" class="nav-link" to="/users">Users</RouterLink><!-- admin has access to /users routerlink -->
-
-        <div v-if="user">
-          <span >Hello, {{ user.UserName }}!</span>
+        <div class="ml-auto d-flex align-items-center" v-if="user">
+          <span class="navbar-text text-light mr-3">Hello, {{ user.UserName }}!</span>
           <button type="button" class="text-danger nav-link navbar-nav ml-auto" @click="logout">Log out</button>
         </div>
 

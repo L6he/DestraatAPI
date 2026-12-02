@@ -15,31 +15,31 @@ function selectWad(id: string) {
   selectedWadId.value = id;
   editing.value = false;
 }
-function createWad(id: string) {
-  selectedWadId.value = null;
-  editing.value = true;
+function createWad() {
+  selectedWadId.value = null
+  editing.value = true
 }
 
-function wadSaved(id: string) {
-  editing.value = false;
+function wadSaved() {
+  editing.value = false
   listVersion.value++
   detailsVersion.value++
 }
 
 async function deleteWad() {
-  if (!selectedWadId.value) {return}
-  if (!confirm("Delete this game?")) {return}
+  if (!selectedWadId.value) return
+  if (!confirm("Delete this game?")) return
 
-  error.value = "";
+  error.value = ""
 
   try {
-    await wadsServices.delete(selectedWadId.value);
-    selectedWadId.value = null;
-    editing.value = false;
+    await wadsServices.delete(selectedWadId.value)
+    selectedWadId.value = null
+    editing.value = false
     listVersion.value++
   } catch (err) {
-    error.value = "Cannot delete this wad.";
-    console.error(err);
+    error.value = "Cannot delete this wad."
+    console.error(err)
   }
 }
 </script>
@@ -47,7 +47,7 @@ async function deleteWad() {
 <template>
     <main>
       <h1>Waddle dee!</h1>
-      <button id="createWad" @click="createWad">Add Wad</button>
+      <button @click="createWad" id="createWad">Add Wad</button>
       <p v-if="error">{{ error }}</p>
       <p>
         <WadsList
