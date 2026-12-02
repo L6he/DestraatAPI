@@ -4,6 +4,7 @@ import WadsList from '../components/wad/WadsList.vue';
 import WadDetails from '../components/wad/WadDetails.vue';
 import WadForm from "../components/wad/WadForm.vue";
 import { wadsServices } from "../services/wadsServices.ts";
+import '../styles/style.css';
 
 const selectedWadId = ref<string | null>(null);
 const editing = ref(false);
