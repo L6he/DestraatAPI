@@ -1,0 +1,137 @@
+/*Fonts*/
+
+@font-face {
+    font-family: 'Amazdoomleft';
+    src: url('../assets/fonts/amaz-doom-font/Amazdoomleft-epw3.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Amazdoomleft2';
+    src: url('../assets/fonts/amaz-doom-font/Amazdoomleftoutline-aAB5.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+/*Colors*/ 
+/* color variables can be changed here */
+
+:root {
+    --background: #272521;
+    --surface: #202020;
+    --surface-light: #2c2c2c;
+    --accent: #a51d20;
+    --text: #d6d0c5;
+    --muted: #898989;
+    --header-background: #050505;
+    --doom-background: linear-gradient(
+        to bottom,
+        #ffb347 0%,
+        #ff6a00 35%,
+        #e52b20 70%,
+        #8b0000 100%
+    );
+}
+/*class for using the Doom background gradient*/
+/* can be used on text elements to give them the gradient effect in future*/
+.gradient-text {
+    background: var(--doom-background);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'sans-serif', sans-serif;
+}
+
+/*Header*/
+
+header {
+    /* display: grid; */
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+
+    background-color: var(--header-background);
+    padding: 15px 30px;
+    border-bottom: 3px solid var(--accent);
+}
+header h1 {
+    grid-column: 2;
+    justify-self: center;
+    margin: 0;
+    font-family: 'Amazdoomleft', sans-serif;
+    font-size: 56px;
+}
+
+/*Navigation*/
+
+nav {
+    grid-column: 1;
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+}
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 18px;
+    padding: 10px 15px;
+    transition: 0.2s;
+}
+nav a:hover {
+    background-color: var(--accent);
+    color: var(--text);
+}
+
+/*Text*/
+
+h1 {
+    color: var(--accent);
+    /* font-family: 'Amazdoomleft', sans-serif; */
+    font-size: 60px;
+
+}
+h2 {
+    color: var(--accent);
+    /* font-family: 'Amazdoomleft', sans-serif; */
+    font-size: 40px;
+}
+p {
+    color: var(--text);
+    font-size: 18px;
+}
+
+
+a /* for the link */{
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/*Button stuffies*/
+
+button:hover {
+    background: linear-gradient(var(--surface), var(--accent));
+    border: 1px solid var(--accent);
+}
+button {
+    background: linear-gradient(var(--surface), var(--accent));
+    color: var(--text);
+    border: 1px solid var(--accent);
+    padding: 10px 18px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+router-link {
+    text-decoration: none;
+    color: var(--text);
+}
+
+/* a */
+
+
+
+
+
