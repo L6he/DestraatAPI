@@ -38,7 +38,7 @@ jobs:
         run: npm run build
 
       - name: Package backend
-        working-directory: /backend
+        working-directory: backend
         run: |
           zip -r "$GITHUB_WORKSPACE/backend.zip" \
             package.json \
