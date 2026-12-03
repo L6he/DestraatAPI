@@ -22,18 +22,37 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: '24.x'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
 
-      - name: npm install, build, and test
+      - name: npm install backend
+        working-directory: backend
+        run: npm ci
+        
+      - name: Run backend tests
+        working-directory: backend
+        run: npm test
+        
+      - name: Build backend
+        working-directory: backend
+        run: npm run build
+
+      - name: Package backend
+        working-directory: /backend
         run: |
-          npm install
-          npm run build --if-present
-          npm run test --if-present
+          zip -r "$GITHUB_WORKSPACE/backend.zip" \
+            package.json \
+            package-lock.json \
+            tsconfig.json \
+            src \
+            dist
 
-      - name: Upload artifact for deployment job
+      - name: Upload backend package
         uses: actions/upload-artifact@v4
         with:
           name: node-app
-          path: .
+          path: backend.zip
+          if-no-files-found: error
 
   deploy:
     runs-on: ubuntu-latest
@@ -47,6 +66,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: node-app
+          path: release
       
       - name: Login to Azure
         uses: azure/login@v2
@@ -61,5 +81,5 @@ jobs:
         with:
           app-name: 'destraat'
           slot-name: 'Production'
-          package: .
+          package: release/backend.zip
           
