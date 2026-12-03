@@ -59,8 +59,8 @@ async function deleteWad() {
             <WadDetails 
             :key="`${selectedWadId}-${detailsVersion}`" 
             :wad-id="selectedWadId"/>
-            <button @click="editing = true">Edit</button>
-            <button @click="deleteWad">Delete</button>
+            <button id="EditWad" @click="editing = true">Edit</button>
+            <button id="DeleteWad" @click="deleteWad">Delete</button>
           </section>
           <section v-if="editing">
             <button @click="editing = false">Cancel edit</button>
