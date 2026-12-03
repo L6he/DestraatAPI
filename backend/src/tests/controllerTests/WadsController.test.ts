@@ -127,7 +127,8 @@ describe("WadsController", () => {
         } as unknown as Request;
         const res = {
             location: vi.fn().mockReturnThis(),
-            sendStatus: vi.fn().mockReturnThis()
+            send: vi.fn().mockReturnThis(),
+            status: vi.fn().mockReturnThis(),
         } as unknown as Response;
 
         //actions
@@ -136,7 +137,7 @@ describe("WadsController", () => {
         //checks
         expect(mocks.create).toHaveBeenCalledOnce();
         expect(res.location).toHaveBeenCalledWith(`http://localhost:8080/wads/${id}`);
-        expect(res.sendStatus).toHaveBeenCalledWith(201);
+        expect(res.status).toHaveBeenCalledWith(201);
     });
 
     test("Return_ModifiedWadById_With201Status", async () => {

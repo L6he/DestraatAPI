@@ -1,5 +1,5 @@
-import { DataTypes, Model } from "@sequelize/core";
-import type { CreationOptional, InferAttributes, InferCreationAttributes, Sequelize } from "@sequelize/core";
+import { DataTypes, Model } from "sequelize";
+import type { CreationOptional, InferAttributes, InferCreationAttributes, Sequelize } from "sequelize";
 
 export class Rating extends Model<InferAttributes<Rating>, InferCreationAttributes<Rating>> {
     declare RatingValue: number;

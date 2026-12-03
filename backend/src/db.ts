@@ -1,5 +1,4 @@
-import { Sequelize } from '@sequelize/core';
-import { MariaDbDialect } from '@sequelize/mariadb';
+import { Sequelize } from "sequelize";
 
 //modelite pathid
 import WadModel from "./models/Wad.ts";
@@ -12,12 +11,20 @@ import CategoryModel from "./models/Category.ts";
 import RatingModel from "./models/Rating.ts";
 
 //sequelizei andmebaasi ühendusanddmed
-const sequelize = new Sequelize({
-    dialect: MariaDbDialect,
-    database: process.env.DB_NAME!,
-    user: process.env.DB_USERNAME!,
-    password: process.env.DB_PASSWORD!,
-    host: process.env.DB_HOSTNAME!,
+const sequelize = new Sequelize(
+    process.env.DB_NAME!,
+    process.env.DB_USERNAME!,
+    process.env.DB_PASSWORD,
+    {
+        host: process.env.DB_HOSTNAME!,
+        port: Number(process.env.DB_PORT || 3306),
+        dialect: "mysql",
+        dialectOptions: {
+            ssl: {
+                minVersion: 'TLSv1.2',
+                rejectUnauthorized: true,
+            },
+        },
     logging: process.env.DB_LOGGING === "false" ? false : console.log,
 });
 

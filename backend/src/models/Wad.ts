@@ -1,6 +1,6 @@
-import { DataTypes, Model, sql } from "@sequelize/core";
+import { DataTypes, Model } from "sequelize";
 //npm install sequelize        //i on shorthand install-iks
-import type { InferAttributes, InferCreationAttributes, CreationOptional, Sequelize } from "@sequelize/core";
+import type { InferAttributes, InferCreationAttributes, CreationOptional, Sequelize } from "sequelize";
 import type { Json } from "sequelize/lib/utils";
 
 export class Wad extends Model<InferAttributes<Wad>, InferCreationAttributes<Wad>> {
@@ -25,7 +25,7 @@ export default function initWadModel(sequelize: Sequelize) {
         {
             id: {
                 type: DataTypes.UUID,
-                defaultValue: sql.uuidV4, // `DeprecationWarning: Do not use DataTypes.UUIDV1 or DataTypes.UUIDV4. Use sql.uuidV1 or sql.uuidV4 instead.` Oops...
+                defaultValue: DataTypes.UUIDV4, // `DeprecationWarning: Do not use DataTypes.UUIDV1 or DataTypes.UUIDV4. Use sql.uuidV1 or sql.uuidV4 instead.` Oops...
                 primaryKey: true
             },
             WadName: {
