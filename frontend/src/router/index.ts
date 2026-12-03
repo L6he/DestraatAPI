@@ -6,6 +6,7 @@ import WadsView from "../views/WadsView.vue";
 import RegisterView from "../views/RegisterView.vue";
 import UsersView from "@/views/UsersView.vue";
 import LoginView from "@/views/LoginView.vue";
+import CategoriesView from "@/views/CategoriesView.vue";
 // teiste vaadete impordid käivad siia ka
 const router = createRouter({
   history: createWebHistory(),
@@ -34,7 +35,12 @@ const router = createRouter({
         path: "/login",
         name: "login",
         component: LoginView
-    }
+    },
+    {
+      path: "/categories",
+      name: "categories",
+      component: CategoriesView
+  }
   ]
 });
 
