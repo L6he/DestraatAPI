@@ -46,31 +46,44 @@ async function deleteCategory() {
 </script>
 
 <template>
-    <main>
-      <h1>Categories</h1>
-      <button @click="createCategory" id="createCategory">Add category</button>
+    <main class="container py-5">
+      <div class="resource-panel mx-auto p-4">
+      <h1 class="text-center text-danger mb-4">Categories</h1>
+      <div class="text-center mb-4">
+        <button @click="createCategory" id="createCategory">Add category</button>
+      </div>
       <p v-if="error">{{ error }}</p>
       <p>
-        <CategoriesList
-          :key="listVersion" 
-          @select="selectCategory" />
+        <div class="d-flex justify-content-center">
 
-          <section v-if="selectedCategoryId && !editing">
-            <CategoryDetails 
-            :key="`${selectedCategoryId}-${detailsVersion}`" 
-            :category-id="selectedCategoryId"/>
-            <button @click="editing = true">Edit</button>
-            <button @click="deleteCategory">Delete</button>
-          </section>
-          <section v-if="editing">
-            <button @click="editing = false">Cancel edit</button>
-            <CategoryForm
-            :category-id="selectedCategoryId"
-            @saved="categorySaved"/>
-          </section>
+          <div class="mx-auto" style="max-width: 800px;">
+            <CategoriesList
+              :key="listVersion" 
+              @select="selectCategory" />
+
+              <section v-if="selectedCategoryId && !editing" class="resource-details mt-4 p-4 text-center">
+                <CategoryDetails 
+                :key="`${selectedCategoryId}-${detailsVersion}`" 
+                :category-id="selectedCategoryId"/>
+
+                <div class="mt-3">
+                  <button @click="editing = true">Edit</button>
+                  <button @click="deleteCategory">Delete</button>
+                </div>
+              </section>
+              <section v-if="editing">
+                <button @click="editing = false">Cancel edit</button>
+                <CategoryForm
+                :category-id="selectedCategoryId"
+                @saved="categorySaved"/>
+              </section>
+          </div>    
+        </div>
       </p>
-      <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+      
+      <footer class="container text-center py-4 mt-4 border-top">
       <p class="fg-secondary">Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the documentation</p> 
       </footer>
+      </div>
     </main>
   </template>
