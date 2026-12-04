@@ -3,7 +3,7 @@ import {ref, watch} from "vue";
 import { categoriesServices } from "@/services/categoriesServices";
 import type { Category } from "../../types/Category";
 const props = defineProps<{
-    CategoryID: string
+    categoryId: string
 }>()
 
 const category = ref<Category | null>(null)

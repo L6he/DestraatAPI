@@ -6,9 +6,11 @@ export const categoriesServices = {
     getAll(): Promise<CategorySummary[]> {
         return apiFetch<CategorySummary[]>("/categories")
     },
+
     getByID(id: string): Promise<Category> {
         return apiFetch<Category>(`/categories/${id}`);
     },
+
     create(category:CategoryInput): Promise<void> {
         return apiFetch<void>("/categories", {
             method: "POST",
@@ -18,6 +20,7 @@ export const categoriesServices = {
             body: JSON.stringify(category)
         });
     },
+
     update(id: string, category: CategoryInput): Promise<void> {
         return apiFetch<void>(`/categories/${id}`, {
             method: "PUT",
@@ -27,6 +30,7 @@ export const categoriesServices = {
             body: JSON.stringify(category)
         });
     },
+    
     delete(id: string): Promise<void> {
         return apiFetch<void>(`/categories/${id}`, {
             method: "DELETE"

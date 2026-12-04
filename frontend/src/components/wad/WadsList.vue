@@ -32,6 +32,7 @@ onMounted(loadWads);
         <!--Html-i ja vue süntaks segamisi-->
         <h2>Wads</h2>
         <button @click="loadWads" class="btn btn-info">Refresh</button>
+        <hr>
          <p v-if="loading">Loading games...</p> <!-- here we go again, v for vue -->
          <p v-else-if="error">{{ error }}</p>
          <p v-else-if="wads.length === 0">No wads found</p>

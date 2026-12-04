@@ -3,7 +3,6 @@
 import { ref, onMounted, watch } from "vue";
 import { categoriesServices } from "../../services/categoriesServices";
 import type { CategoryInput } from "../../types/Category";
-/*, Category*/
 
 const props = defineProps<{
     categoryId?: string | null
@@ -42,7 +41,7 @@ async function loadCategory() {
     try {
         const category = await categoriesServices.getByID(props.categoryId);
         form.value = {
-            CategoryName: category.categoryName,
+            CategoryName: category.CategoryName,
             CategoryDescription: category.CategoryDescription
             // ImageURL: category.ImageURL,
         }

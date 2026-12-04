@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import CategoriesList from '../components/category/CategoriesList.vue';
-import CategoriyDetails from '../components/category/CategoryDetails.vue';
+import CategoryDetails from '../components/category/CategoryDetails.vue';
 import CategoryForm from "../components/category/CategoryForm.vue";
 import { categoriesServices } from "../services/categoriesServices.ts";
 import '../styles/style.css';

@@ -111,7 +111,7 @@ const WadsController = {
             {
                 error: "No content."
             }
-        );
+        )
     },
     async getWad(req: express.Request, res: express.Response) {
         let wadID: string = req.params.id as string;

@@ -9,16 +9,19 @@ const { user, logout } = useAuth()
     <header>
 
       <nav class="navbar navbar-expand navbar-dark bg-dark">
-        <a class="navbar brand text-light" href="../">Destraat</a>
-       <!-- <h1 class="gradient-text">DESTRAAT</h1>--> <!-- moved for styling -->
+        <!-- <a class="navbar brand text-light" href="../">Destraat</a> -->
+       <h1 class="gradient-text">DESTRAAT</h1>
 
         <!-- validate that user is logged in here, block off any routerlinks that unlogged in user shouldn't have access to -->
         <div class="navbar-nav">
-          <RouterLink id="RL_Wads" class="nav-link" to="/wads">Wads</RouterLink> <!-- admin access only -->
+          <RouterLink id="RL_Wads" class="nav-link" to="/wads">Wads</RouterLink> <!--admin access only-->
+           
           
           <!-- /catalog endpoint for the users to see, /wads with no edit, delete or create -->
 
           <RouterLink id="RL_Users" class="nav-link" to="/users">Users</RouterLink><!-- admin has access to /users routerlink -->
+
+          <RouterLink id="RL_Categories" class="nav-link" to="/categories">Categories</RouterLink> <!-- guest and users acess(just limited on guest) -->
         </div>
 
         <div class="ml-auto d-flex align-items-center" v-if="user">
