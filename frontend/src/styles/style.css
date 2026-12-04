@@ -92,8 +92,9 @@ nav a:hover {
 
 h1 {
     color: var(--accent);
-    /* font-family: 'Amazdoomleft', sans-serif; */
+    font-family: 'Amazdoomleft', sans-serif;
     font-size: 60px;
+    padding-top: 10px;
 
 }
 h2 {
