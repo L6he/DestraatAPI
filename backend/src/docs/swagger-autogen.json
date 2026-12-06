@@ -28,7 +28,7 @@
     "/credentials": {
       "get": {
         "tags": [
-          "WADs"
+          "Credentials"
         ],
         "description": "",
         "responses": {
@@ -42,7 +42,7 @@
       },
       "post": {
         "tags": [
-          "WADs"
+          "Credentials"
         ],
         "description": "",
         "parameters": [
@@ -78,7 +78,7 @@
     "/credentials/{id}": {
       "get": {
         "tags": [
-          "WADs"
+          "Credentials"
         ],
         "description": "",
         "parameters": [
@@ -100,7 +100,7 @@
       },
       "put": {
         "tags": [
-          "WADs"
+          "Credentials"
         ],
         "description": "",
         "parameters": [
@@ -146,7 +146,7 @@
       },
       "delete": {
         "tags": [
-          "WADs"
+          "Credentials"
         ],
         "description": "",
         "parameters": [
@@ -170,7 +170,7 @@
     "/ownerships": {
       "get": {
         "tags": [
-          "WADs"
+          "Ownerships"
         ],
         "description": "",
         "responses": {
@@ -184,7 +184,7 @@
       },
       "post": {
         "tags": [
-          "WADs"
+          "Ownerships"
         ],
         "description": "",
         "parameters": [
@@ -226,7 +226,7 @@
     "/ownerships/{id}": {
       "get": {
         "tags": [
-          "WADs"
+          "Ownerships"
         ],
         "description": "",
         "parameters": [
@@ -248,7 +248,7 @@
       },
       "put": {
         "tags": [
-          "WADs"
+          "Ownerships"
         ],
         "description": "",
         "parameters": [
@@ -294,7 +294,7 @@
       },
       "delete": {
         "tags": [
-          "WADs"
+          "Ownerships"
         ],
         "description": "",
         "parameters": [
@@ -318,7 +318,7 @@
     "/comments": {
       "get": {
         "tags": [
-          "WADs"
+          "Comments"
         ],
         "description": "",
         "responses": {
@@ -332,7 +332,7 @@
       },
       "post": {
         "tags": [
-          "WADs"
+          "Comments"
         ],
         "description": "",
         "parameters": [
@@ -389,7 +389,7 @@
     "/comments/{id}": {
       "get": {
         "tags": [
-          "WADs"
+          "Comments"
         ],
         "description": "",
         "parameters": [
@@ -417,7 +417,7 @@
       },
       "delete": {
         "tags": [
-          "WADs"
+          "Comments"
         ],
         "description": "",
         "parameters": [
@@ -439,7 +439,7 @@
       },
       "patch": {
         "tags": [
-          "WADs"
+          "Comments"
         ],
         "description": "",
         "parameters": [
@@ -468,17 +468,13 @@
     },
     "/wadcomments": {
       "get": {
-        "tags": ["Wadcomments"],
-        "description": "Get all Wadcomments",
+        "tags": [
+          "WadComments"
+        ],
+        "description": "",
         "responses": {
           "200": {
-            "description": "List of all Wadcomments",
-            "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/definitions/WadcommentListItem"
-              }
-            }
+            "description": "OK"
           },
           "500": {
             "description": "Internal Server Error"
@@ -486,25 +482,34 @@
         }
       },
       "post": {
-        "tags": ["Wadcomments"],
-        "description": "Create a new Wadcomment",
+        "tags": [
+          "WadComments"
+        ],
+        "description": "",
         "parameters": [
           {
             "name": "body",
             "in": "body",
-            "required": true,
             "schema": {
-              "$ref": "#/definitions/NewWadcomment"
+              "type": "object",
+              "properties": {
+                "UserID": {
+                  "example": "any"
+                },
+                "WadID": {
+                  "example": "any"
+                },
+                "WadCommentsTitle": {
+                  "example": "any"
+                },
+                "WadCommentsContent": {
+                  "example": "any"
+                }
+              }
             }
           }
         ],
         "responses": {
-          "201": {
-            "description": "Wadcomment created",
-            "schema": {
-              "$ref": "#/definitions/Wadcomment"
-            }
-          },
           "400": {
             "description": "Bad Request"
           },
@@ -516,8 +521,10 @@
     },
     "/wadcomments/{id}": {
       "get": {
-        "tags": ["Wadcomments"],
-        "description": "Get a specific Wadcomment by ID",
+        "tags": [
+          "WadComments"
+        ],
+        "description": "",
         "parameters": [
           {
             "name": "id",
@@ -528,16 +535,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Wadcomment details",
-            "schema": {
-              "$ref": "#/definitions/Wadcomment"
-            }
-          },
-          "400": {
-            "description": "Bad Request"
-          },
-          "404": {
-            "description": "Not Found"
+            "description": "OK"
           },
           "500": {
             "description": "Internal Server Error"
@@ -545,8 +543,10 @@
         }
       },
       "put": {
-        "tags": ["Wadcomments"],
-        "description": "Update a WWadcomment by ID",
+        "tags": [
+          "WadComments"
+        ],
+        "description": "",
         "parameters": [
           {
             "name": "id",
@@ -557,19 +557,26 @@
           {
             "name": "body",
             "in": "body",
-            "required": true,
             "schema": {
-              "$ref": "#/definitions/NewWadcomment"
+              "type": "object",
+              "properties": {
+                "WadID": {
+                  "example": "any"
+                },
+                "UserID": {
+                  "example": "any"
+                },
+                "WadCommentsTitle": {
+                  "example": "any"
+                },
+                "WadCommentsContent": {
+                  "example": "any"
+                }
+              }
             }
           }
         ],
         "responses": {
-          "200": {
-            "description": "Wadcomment updated",
-            "schema": {
-              "$ref": "#/definitions/Wadcomment"
-            }
-          },
           "400": {
             "description": "Bad Request"
           },
@@ -582,8 +589,10 @@
         }
       },
       "delete": {
-        "tags": ["Wadcomments"],
-        "description": "Delete a Wadcomment",
+        "tags": [
+          "WadComments"
+        ],
+        "description": "",
         "parameters": [
           {
             "name": "id",
@@ -594,10 +603,7 @@
         ],
         "responses": {
           "204": {
-            "description": "Wadcomment deleted"
-          },
-          "404": {
-            "description": "Not Found"
+            "description": "No Content"
           },
           "500": {
             "description": "Internal Server Error"
@@ -788,6 +794,9 @@
               }
             }
           },
+          "403": {
+            "description": "Forbidden"
+          },
           "500": {
             "description": "Internal Server Error"
           }
@@ -851,6 +860,9 @@
               "$ref": "#/definitions/User"
             }
           },
+          "403": {
+            "description": "Forbidden"
+          },
           "404": {
             "description": "User not found",
             "schema": {
@@ -896,6 +908,9 @@
               "$ref": "#/definitions/ErrorResponse"
             }
           },
+          "403": {
+            "description": "Forbidden"
+          },
           "404": {
             "description": "User not found",
             "schema": {
@@ -926,6 +941,9 @@
         "responses": {
           "204": {
             "description": "User deleted"
+          },
+          "403": {
+            "description": "Forbidden"
           },
           "404": {
             "description": "User not found",
@@ -1116,6 +1134,9 @@
               "type": "array",
               "items": {
                 "$ref": "#/definitions/Rating"
+              },
+              "xml": {
+                "name": "main"
               }
             }
           },
@@ -1185,6 +1206,86 @@
               "type": "array",
               "items": {
                 "$ref": "#/definitions/Rating"
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ratings/wad/{wadId}/average": {
+      "get": {
+        "tags": [
+          "Ratings"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "wadId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Average rating for the specified WAD",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "WadID": {
+                  "type": "string",
+                  "example": "string"
+                },
+                "averageRating": {
+                  "type": "number",
+                  "example": 4.5
+                },
+                "ratingCount": {
+                  "type": "number",
+                  "example": 2
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/ratings/user/{userId}": {
+      "get": {
+        "tags": [
+          "Ratings"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ratings for the specified user",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Rating"
+              },
+              "xml": {
+                "name": "main"
               }
             }
           },
@@ -1265,6 +1366,122 @@
             "schema": {
               "$ref": "#/definitions/ErrorResponse"
             }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Ratings"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Rating deleted"
+          },
+          "400": {
+            "description": "Rating ID is required",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "Rating not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/authentication/": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "EmailAddress": {
+                  "example": "any"
+                },
+                "Password": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/authentication/{id}": {
+      "put": {
+        "tags": [
+          "Authentication"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/authentication/logout": {
+      "delete": {
+        "tags": [
+          "Authentication"
+        ],
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
           },
           "500": {
             "description": "Internal Server Error"
@@ -1537,89 +1754,6 @@
         }
       }
     },
-    "Wadcomment": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "example": "01a22c9e-bdb2-76d7-80ac-4b588ca7f0ac"
-        },
-        "WadCommentsTitle": {
-          "type": "string",
-          "example": "My Awesome WADcomment"
-        },
-        "WadCommentsContent": {
-          "type": "string",
-          "example": "bla bla bla, this is the content"
-        },
-        "WadID": {
-          "type": "string",
-          "example": "01a1a598-7f37-77e0-b4fc-20cfa6f3503d"
-        },
-        "UserID": {
-          "type": "string",
-          "example": "01a187cf-b594-7670-abf9-5db6af95f342"
-        },
-        "createdAt": {
-          "type": "string",
-          "example": "2026-12-01 10:30:00"
-        },
-        "updatedAt": {
-          "type": "string",
-          "example": "2026-12-01 10:30:00"
-        }
-      },
-      "required": [
-        "WadCommentsTitle",
-        "WadCommentsContent",
-        "WadID",
-        "UserID"
-      ]
-    },
-    "NewWadcomment": {
-      "type": "object",
-      "properties": {
-        "WadCommentsTitle": {
-          "type": "string",
-          "example": "My Awesome WADcomment"
-        },
-        "WadCommentsContent": {
-          "type": "string",
-          "example": "bla bla bla, this is the content"
-        },
-        "WadID": {
-          "type": "string",
-          "example": "01a1a598-7f37-77e0-b4fc-20cfa6f3503d"
-        },
-        "UserID": {
-          "type": "string",
-          "example": "01a187cf-b594-7670-abf9-5db6af95f342"
-        }
-      },
-      "required": [
-        "WadCommentsTitle",
-        "WadCommentsContent",
-        "WadID",
-        "UserID"
-      ]
-    },
-    "WadcommentListItem": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "example": "01a22c9e-bdb2-76d7-80ac-4b588ca7f0ac"
-        },
-        "WadCommentsTitle": {
-          "type": "string",
-          "example": "My Awesome WADcomment"
-        },
-        "WadCommentsContent": {
-          "type": "string",
-          "example": "bla bla bla, this is the content"
-        }
-      }
-    },
     "ErrorResponse": {
       "type": "object",
       "properties": {
@@ -1691,6 +1825,53 @@
       "required": [
         "RatingValue"
       ]
+    },
+    "Ownership": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "01a1da2e-742a-70c8-95a4-d93b27b117ba"
+        },
+        "OwnershipName": {
+          "type": "string",
+          "example": "Official"
+        },
+        "OwnershipDescription": {
+          "type": "string",
+          "example": "Created by the original authors"
+        },
+        "WadIDs": {
+          "type": "array",
+          "example": [
+            "01a1da2e-742a-70c8-95a4-d93b27b117ba"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "UserID": {
+          "type": "string",
+          "example": "01a17d83-59cc-74da-9241-360eb490ed56"
+        }
+      }
+    },
+    "Credential": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "example": "01a1da2e-742a-70c8-95a4-d93b27b117ba"
+        },
+        "UserID": {
+          "type": "string",
+          "example": "01a17d83-59cc-74da-9241-360eb490ed56"
+        },
+        "UserType": {
+          "type": "string",
+          "example": "admin"
+        }
+      }
     }
   }
 }

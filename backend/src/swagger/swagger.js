@@ -106,6 +106,18 @@ const doc = {
         },
         RatingValueUpdate: {
             $RatingValue: 4
+        },
+        Ownership: {
+            id: "01a1da2e-742a-70c8-95a4-d93b27b117ba",
+            OwnershipName: "Official",
+            OwnershipDescription: "Created by the original authors",
+            WadIDs: ["01a1da2e-742a-70c8-95a4-d93b27b117ba"],
+            UserID: "01a17d83-59cc-74da-9241-360eb490ed56"
+        },
+        Credential: {
+            id: "01a1da2e-742a-70c8-95a4-d93b27b117ba",
+            UserID: "01a17d83-59cc-74da-9241-360eb490ed56",
+            UserType: "admin"
         }
     }
 };
