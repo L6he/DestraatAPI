@@ -177,5 +177,19 @@ describe("OwnershipsController", () => {
             expect(res.status).toHaveBeenCalledWith(403);
             expect(res.send).toHaveBeenCalledWith({ error: "Unauthorized" });
         });
+        
+        it("Should_Return400_When_RequiredFieldsMissingOnCreate", async () => {
+            const req = {
+                body: {
+                    UserID: "user-1"
+                }
+            } as unknown as Request;
+            const res = createMockResponse();
+
+            await OwnershipsController.create(req, res);
+
+            expect(res.status).toHaveBeenCalledWith(400);
+            expect(res.send).toHaveBeenCalledWith({ error: "Missing parameters, please review data." });
+        });
     });
 });   
