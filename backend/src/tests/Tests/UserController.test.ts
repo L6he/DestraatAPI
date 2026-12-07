@@ -162,4 +162,20 @@ describe("OwnershipsController", () => {
             expect(res.status).toHaveBeenCalledWith(204);
         });
     });
-});
+         describe("unique tests", () => {
+        it("Should_Return403_When_UserIDIsMissingOnCreate", async () => {
+            const req = {
+                body: {
+                    OwnershipName: "Test",
+                    WadIDs: "wad-1"
+                }
+            } as unknown as Request;
+            const res = createMockResponse();
+
+            await OwnershipsController.create(req, res);
+
+            expect(res.status).toHaveBeenCalledWith(403);
+            expect(res.send).toHaveBeenCalledWith({ error: "Unauthorized" });
+        });
+    });
+});   
