@@ -177,7 +177,7 @@ describe("OwnershipsController", () => {
             expect(res.status).toHaveBeenCalledWith(403);
             expect(res.send).toHaveBeenCalledWith({ error: "Unauthorized" });
         });
-        
+
         it("Should_Return400_When_RequiredFieldsMissingOnCreate", async () => {
             const req = {
                 body: {
@@ -190,6 +190,20 @@ describe("OwnershipsController", () => {
 
             expect(res.status).toHaveBeenCalledWith(400);
             expect(res.send).toHaveBeenCalledWith({ error: "Missing parameters, please review data." });
+        });
+
+        it("Should_Return404_When_OwnershipNotFoundOnGetByID", async () => {
+            mocks.findByPk.mockResolvedValue(null);
+
+            const req = {
+                params: { id: "non-existent-id" }
+            } as unknown as Request;
+            const res = createMockResponse();
+
+            await OwnershipsController.getByID(req, res);
+
+            expect(res.status).toHaveBeenCalledWith(404);
+            expect(res.send).toHaveBeenCalledWith({ error: "Ownership not found with ID non-existent-id" });
         });
     });
 });   
