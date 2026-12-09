@@ -36,16 +36,19 @@ const UsersController = {
             PasswordHash: passwordHash
         });
 
-        return res.location(`${Utilities.getBaseURL(req)}/users/${result.id}`)
-        .sendStatus(201);
+        return res.location(`${Utilities.getBaseURL(req)}/users/${result.id}`).send({"OK":"OK"}).status(201);
     },
     async modifyByID(req: express.Request, res: express.Response) {
-        // #swagger.tags = ['Users']
         if (!req.params.id) {
             return res.status(400).send({
                 error: "Missing parameters, please review data"
-            })
+            });
         }
+        if (req.params.id !== res.locals.userID) {
+            return res.status(403).send({
+                error: "You do not have access to this user."
+            });
+        } //kaitse
         const userToBeModified = await UsersController.getUser(req, res) as User;
 
         const modifiedUser = {
@@ -83,23 +86,61 @@ const UsersController = {
         .send(modifiedUser);
     },
     async getAll(req: express.Request, res: express.Response) {
-        // #swagger.tags = ['Users']
-        const users = await db.users.findAll();
+        if (!res.locals.userID) {
+            return res.status(403).send({error: "Access denied."});
+        }
+        const handler = await db.users.findByPk(res.locals.userID);
+        if (!handler) {
+            return res.status(403).send({error:"Access denied."});
+        }
+        let users;
+        if(handler?.UserStatus === "admin") {
+            users = await db.users.findAll();
+        } else {
+            users = [handler];
+        }
         console.log("getAll: ", users);
         return res.status(200).send(users.map(
             ({id, UserName, UserStatus, EmailAddress }) => {return {id, UserName, UserStatus, EmailAddress}}
         ));
     },
     async getByID(req: express.Request, res: express.Response) {
-        // #swagger.tags = ['Users']
+        //kas küpsis on olemas
+        if (!res.locals.userID) {
+            return res.status(403).send({error: "Access denied."});
+        }
+        const handler = await db.users.findByPk(res.locals.userID); //küpsise kasutaja
+        if (handler?.UserStatus !== "admin" && handler?.id === res.locals.userID) {
+            const user = await UsersController.getUser(req, res);
+            if (!user) {
+                return;
+            }
+            if (user.id !== handler?.id) {
+                return res.status(403).send({error: "Access denied."});
+            }
+            return res.status(200).send(user);
+        }
+        //kas küpsise kasutaja on admin
+        if (handler?.UserStatus !== "admin" || !handler) {
+            return res.status(403).send({error:"Access denied."});
+        } //no snooping
         const user = await UsersController.getUser(req, res);
         if (!user) {
             return;
         }
         return res.status(200).send(user);
     },
+
     async deleteByID(req: express.Request, res: express.Response) {
-        // #swagger.tags = ['Users']
+        //kas küpsis on olemas
+        if (!res.locals.userID) {
+            return res.status(403).send({error: "Access denied."});
+        }
+        const handler = await db.users.findByPk(res.locals.userID); //küpsise kasutaja
+        //kas küpsise kasutaja on admin või kasutaja ise
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error:"Access denied."});
+        }
         const userToBeDeleted = await UsersController.getUser(req, res);
         if (!userToBeDeleted) {
             return;     
