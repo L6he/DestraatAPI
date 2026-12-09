@@ -3,7 +3,7 @@ import { ref, onMounted, watch } from "vue";
 import { wadsServices } from "../../services/wadsServices";
 import { categoriesServices } from "../../services/categoriesServices";
 import type { WadInput } from "../../types/Wad";
-import type { Category } from "../../types/Category";
+import type { CategorySummary } from "../../types/Category";
 
 const props = defineProps<{
   wadId?: string | null;
@@ -13,7 +13,7 @@ const emit = defineEmits<{
   saved: [];
 }>();
 
-const categories = ref<Category[]>([]);
+const categories = ref<CategorySummary[]>([]);
 const error = ref("");
 const saving = ref(false);
 
@@ -111,8 +111,8 @@ watch(() => props.wadId, loadWad, { immediate: true });
           <option value="" disabled>Select a category</option>
           <option
             v-for="cat in categories"
-            :key="cat.CategoryID"
-            :value="cat.CategoryID"
+            :key="cat.id"
+            :value="cat.id"
           >
             {{ cat.CategoryName }}
           </option>
