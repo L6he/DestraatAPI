@@ -2,6 +2,7 @@
 import { ref, onMounted, watch } from "vue";
 import { wadsServices } from "../../services/wadsServices";
 import { categoriesServices } from "../../services/categoriesServices";
+import { useAuth } from "@/composables/useAuth";
 import type { WadInput } from "../../types/Wad";
 import type { CategorySummary } from "../../types/Category";
 
@@ -12,6 +13,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   saved: [];
 }>();
+
+const { user } = useAuth();
 
 const categories = ref<CategorySummary[]>([]);
 const error = ref("");
@@ -67,7 +70,11 @@ async function saveWad() {
     if (props.wadId) {
       await wadsServices.update(props.wadId, form.value);
     } else {
-      await wadsServices.create(form.value);
+      const payload: WadInput = {
+        ...form.value,
+        ...(user.value?.id ? { UserID: user.value.id } : {}),
+      };
+      await wadsServices.create(payload);
       form.value = emptyWad();
     }
 
