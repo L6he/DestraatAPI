@@ -9,6 +9,10 @@ const props = defineProps<{
   wadId: string;
 }>();
 
+const emit = defineEmits<{
+  loaded: [wad: Wad];
+}>();
+
 const wad = ref<Wad | null>(null);
 const error = ref("");
 const loading = ref(false);
@@ -19,7 +23,9 @@ async function loadWad(id: string) {
   error.value = "";
 
   try {
-    wad.value = await wadsServices.getByID(id);
+    const loadedWad = await wadsServices.getByID(id);
+    wad.value = loadedWad;
+    emit("loaded", loadedWad);
   } catch (err) {
     error.value = "Cannot get wad.";
     console.error(err);
