@@ -2,6 +2,7 @@
 import { ref, watch } from "vue";
 import { wadsServices } from "@/services/wadsServices";
 import type { Wad } from "../../types/Wad";
+import WadRatings from "./WadRatings.vue";
 import WadComments from "./WadComments.vue";
 
 const props = defineProps<{
@@ -44,6 +45,7 @@ watch(() => props.wadId, loadWad, { immediate: true });
       <p id="wadCategoryDetail">Category {{ wad.CategoryID }}</p>
       <p id="wadDownloadDetail">{{ wad.Downloads }} downloads</p>
 
+      <WadRatings :wad-id="wadId" />
       <WadComments :wad-id="wadId" />
     </div>
   </section>
