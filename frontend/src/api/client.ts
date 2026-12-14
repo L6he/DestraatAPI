@@ -24,6 +24,12 @@ export async function apiFetch<T>(endpoint:string, options: RequestInit = {}): P
         const errorData = await response.json().catch(() => null)
         throw new Error(errorData?.message || `Request has failed, status is: ${response.status}`)
     }
+
+    const contentType = response.headers.get("content-type") || ""
+    if (response.status === 204 || !contentType.includes("application/json")) {
+        return undefined as T
+    }
+
     const text = await response.text()
     return (text ? JSON.parse(text) : undefined) as T
 }
