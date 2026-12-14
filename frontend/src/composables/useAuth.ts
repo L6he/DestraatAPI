@@ -1,4 +1,4 @@
-import { ref, readonly } from "vue";
+import { ref, readonly, computed } from "vue";
 import { useRouter } from "vue-router";
 import type { UserSummary } from "@/types/User";
 
@@ -8,6 +8,14 @@ const user = ref<UserSummary | null>(null);
 
 export function useAuth() {
     const router = useRouter();
+
+    const isAdmin = computed(() => user.value?.UserStatus === "Admin");
+
+    const canManageWad = (wadUserId?: string | null): boolean => {
+        if (!user.value) return false;
+        if (user.value.UserStatus === "Admin") return true;
+        return Boolean(wadUserId && wadUserId === user.value.id);
+    };
 
     const setUser = (userData: UserSummary | null): void => {
         user.value = userData
@@ -27,6 +35,8 @@ export function useAuth() {
 
     return {
         user: readonly(user),
+        isAdmin,
+        canManageWad,
         setUser,
         logout
     }
