@@ -12,6 +12,7 @@ export class Wad extends Model<InferAttributes<Wad>, InferCreationAttributes<Wad
 
     // Valikulised väljad uue WAD-i loomisel (kuna neil on vaikeväärtus või nad on nullitavad):
     declare id: CreationOptional<string>;
+    declare UserID: CreationOptional<string | null>;
     declare ImageURL: CreationOptional<string>;
     declare Downloads: CreationOptional<number>;
     declare Comments: CreationOptional<Json | null>;
@@ -27,6 +28,10 @@ export default function initWadModel(sequelize: Sequelize) {
                 type: DataTypes.UUID,
                 defaultValue: sql.uuidV4, // `DeprecationWarning: Do not use DataTypes.UUIDV1 or DataTypes.UUIDV4. Use sql.uuidV1 or sql.uuidV4 instead.` Oops...
                 primaryKey: true
+            },
+            UserID: {
+                type: DataTypes.STRING,
+                allowNull: true
             },
             WadName: {
                 type: DataTypes.STRING,
