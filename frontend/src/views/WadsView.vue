@@ -1,24 +1,43 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, computed } from "vue";
 import WadsList from '../components/wad/WadsList.vue';
 import WadDetails from '../components/wad/WadDetails.vue';
 import WadForm from "../components/wad/WadForm.vue";
 import { wadsServices } from "../services/wadsServices.ts";
+import { useAuth } from "@/composables/useAuth.ts";
+import type { Wad } from "@/types/Wad.ts";
 import '../styles/style.css';
 
+const { user, canManageWad } = useAuth();
+
 const selectedWadId = ref<string | null>(null);
+const selectedWad = ref<Wad | null>(null);
 const editing = ref(false);
 const listVersion = ref(0);
 const detailsVersion = ref(0);
 const error = ref("");
 
+const canEditOrDeleteSelectedWad = computed(() => canManageWad(selectedWad.value?.UserID));
+
 function selectWad(id: string) {
   selectedWadId.value = id;
+  selectedWad.value = null;
   editing.value = false;
 }
 function createWad() {
+  if (!user.value) return;
   selectedWadId.value = null
+  selectedWad.value = null
   editing.value = true
+}
+
+function startEditingSelectedWad() {
+  if (!canEditOrDeleteSelectedWad.value) return;
+  editing.value = true;
+}
+
+function handleWadLoaded(wadData: Wad) {
+  selectedWad.value = wadData;
 }
 
 function wadSaved() {
@@ -29,6 +48,7 @@ function wadSaved() {
 
 async function deleteWad() {
   if (!selectedWadId.value) return
+  if (!canEditOrDeleteSelectedWad.value) return
   if (!confirm("Delete this game?")) return
 
   error.value = ""
@@ -36,6 +56,7 @@ async function deleteWad() {
   try {
     await wadsServices.delete(selectedWadId.value)
     selectedWadId.value = null
+    selectedWad.value = null
     editing.value = false
     listVersion.value++
   } catch (err) {
@@ -48,7 +69,7 @@ async function deleteWad() {
 <template>
     <main>
       <h1>Waddle dee!</h1>
-      <button @click="createWad" id="createWad">Add Wad</button>
+      <button v-if="user" @click="createWad" id="createWad">Add Wad</button>
       <p v-if="error">{{ error }}</p>
       <p>
         <WadsList
@@ -58,9 +79,10 @@ async function deleteWad() {
           <section v-if="selectedWadId && !editing">
             <WadDetails 
             :key="`${selectedWadId}-${detailsVersion}`" 
-            :wad-id="selectedWadId"/>
-            <button id="EditWad" @click="editing = true">Edit</button>
-            <button id="DeleteWad" @click="deleteWad">Delete</button>
+            :wad-id="selectedWadId"
+            @loaded="handleWadLoaded"/>
+            <button v-if="canEditOrDeleteSelectedWad" id="EditWad" @click="startEditingSelectedWad">Edit</button>
+            <button v-if="canEditOrDeleteSelectedWad" id="DeleteWad" @click="deleteWad">Delete</button>
           </section>
           <section v-if="editing">
             <button @click="editing = false">Cancel edit</button>
