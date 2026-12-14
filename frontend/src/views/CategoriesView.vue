@@ -4,7 +4,10 @@ import CategoriesList from '../components/category/CategoriesList.vue';
 import CategoryDetails from '../components/category/CategoryDetails.vue';
 import CategoryForm from "../components/category/CategoryForm.vue";
 import { categoriesServices } from "../services/categoriesServices.ts";
+import { useAuth } from "@/composables/useAuth.ts";
 import '../styles/style.css';
+
+const { isAdmin } = useAuth();
 
 const selectedCategoryId = ref<string | null>(null);
 const editing = ref(false);
@@ -17,8 +20,14 @@ function selectCategory(id: string) {
   editing.value = false;
 }
 function createCategory() {
+  if (!isAdmin.value) return;
   selectedCategoryId.value = null
   editing.value = true
+}
+
+function startEditingCategory() {
+  if (!isAdmin.value) return;
+  editing.value = true;
 }
 
 function categorySaved() {
@@ -29,6 +38,7 @@ function categorySaved() {
 
 async function deleteCategory() {
   if (!selectedCategoryId.value) return
+  if (!isAdmin.value) return
   if (!confirm("Remove this Category?")) return
 
   error.value = ""
@@ -49,7 +59,7 @@ async function deleteCategory() {
     <main class="container py-5">
       <div class="resource-panel mx-auto p-4">
       <h1 class="text-center text-danger mb-4">Categories</h1>
-      <div class="text-center mb-4">
+      <div v-if="isAdmin" class="text-center mb-4">
         <button @click="createCategory" id="createCategory">Add category</button>
       </div>
       <p v-if="error">{{ error }}</p>
@@ -66,12 +76,12 @@ async function deleteCategory() {
                 :key="`${selectedCategoryId}-${detailsVersion}`" 
                 :category-id="selectedCategoryId"/>
 
-                <div class="mt-3">
-                  <button @click="editing = true">Edit</button>
+                <div v-if="isAdmin" class="mt-3">
+                  <button @click="startEditingCategory">Edit</button>
                   <button @click="deleteCategory">Delete</button>
                 </div>
               </section>
-              <section v-if="editing">
+              <section v-if="editing && isAdmin">
                 <button @click="editing = false">Cancel edit</button>
                 <CategoryForm
                 :category-id="selectedCategoryId"
