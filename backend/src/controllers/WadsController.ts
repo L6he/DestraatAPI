@@ -15,8 +15,11 @@ const WadsController = {
             });
         }
 
+        const userId = req.body.UserID ?? (req as express.Request & { user?: { id?: string } }).user?.id ?? null;
+
         const result = await db.wads.create({
             id: uuidv7(),
+            UserID: userId,
             WadName: req.body.WadName,
             WadDescription: req.body.WadDescription,
             ReleaseDate: req.body.ReleaseDate,
@@ -79,6 +82,7 @@ const WadsController = {
         }
         
         const modifiedWad = {
+            UserID: req.body.UserID ?? wadToBeModified.UserID ?? null,
             WadName: req.body.WadName,
             WadDescription: req.body.WadDescription,
             ReleaseDate: req.body.ReleaseDate,

@@ -37,7 +37,6 @@ function startEditingSelectedWad() {
 }
 
 function handleWadLoaded(wadData: Wad) {
-  console.log("loaded wad:", wadData, "current user:", user.value);
   selectedWad.value = wadData;
 }
 
