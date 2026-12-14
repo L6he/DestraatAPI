@@ -1,6 +1,7 @@
 // type Router = TypesConfig extends Record<"Router", infer T> ? T : _RouterClassic;
 import { ref } from "vue";
 import { createRouter, createWebHistory } from "vue-router";
+import { useAuth } from "@/composables/useAuth";
 
 import WadsView from "../views/WadsView.vue";
 import RegisterView from "../views/RegisterView.vue";
@@ -24,7 +25,8 @@ const router = createRouter({
     {
       path: "/users",
       name: "users",
-      component: UsersView
+      component: UsersView,
+      meta: { requiresAdmin: true }
     },
     {
         path: "/register",
@@ -42,6 +44,18 @@ const router = createRouter({
       component: CategoriesView
   }
   ]
+});
+
+router.beforeEach((to) => {
+  if (to.meta.requiresAdmin) {
+    const { user, isAdmin } = useAuth();
+    if (!user.value) {
+      return { name: "login", query: { redirect: to.fullPath } };
+    }
+    if (!isAdmin.value) {
+      return { name: "wads" };
+    }
+  }
 });
 
 export default router;
