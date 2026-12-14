@@ -1,35 +1,35 @@
 export interface WadSummary {
-  id: string;
-  WadName: string;
-  UserID?: string;
+    id: string,
+    WadName: string,
+    UserID?: string,
 }
 
-// getByID
+//getByID
 export interface Wad {
-  id: string;
-  UserID?: string;
-  WadName: string;
-  WadDescription: string;
-  ReleaseDate: string;
-  CategoryID: string;
-  ImageURL: string | null;
-  Downloads: number;
-  Comments: unknown | null;
+    id: string,
+    UserID?: string,
+    WadName: string,
+    WadDescription: string,
+    ReleaseDate: string, //hetkel
+    CategoryID: string,
+    ImageURL: string | null,
+    Downloads: number,
+    Comments: unknown | null
 }
 
-// create / update
+//create
 export interface WadInput {
-  UserID?: string;
-  WadName: string;
-  WadDescription: string;
-  ReleaseDate: string;
-  CategoryID: string;
-  ImageURL: string | null;
+    UserID?: string,
+    WadName: string,
+    WadDescription: string,
+    ReleaseDate: string, //hetkel
+    CategoryID: string,
+    ImageURL: string | null,
 }
 
-// categoryvalue
+//categoryvalue
 export interface Category {
-  id: string;
-  CategoryName: string;
-  CategoryDescription: string;
+    id: string,
+    CategoryName: string,
+    CategoryDescription: string
 }
