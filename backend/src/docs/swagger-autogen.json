@@ -19,6 +19,21 @@
     },
     {
       "name": "Ratings"
+    },
+    {
+      "name": "Credentials"
+    },
+    {
+      "name": "Ownerships"
+    },
+    {
+      "name": "Comments"
+    },
+    {
+      "name": "WadComments"
+    },
+    {
+      "name": "Authentication"
     }
   ],
   "schemes": [
@@ -49,25 +64,49 @@
           {
             "name": "body",
             "in": "body",
+            "required": true,
             "schema": {
               "type": "object",
+              "required": [
+                "UserID",
+                "Credentials",
+                "UserType"
+              ],
               "properties": {
                 "UserID": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "01a17d83-59cc-74da-9241-360eb490ed56"
                 },
                 "Credentials": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "secretPassword123"
                 },
                 "UserType": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "admin"
                 }
               }
             }
           }
         ],
         "responses": {
+          "201": {
+            "description": "Credential created",
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -91,7 +130,16 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          },
+          "404": {
+            "description": "Credential not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -117,27 +165,45 @@
               "type": "object",
               "properties": {
                 "UserType": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "admin"
                 },
                 "UserID": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "01a17d83-59cc-74da-9241-360eb490ed56"
                 },
                 "Credentials": {
-                  "example": "any"
-                },
-                "createdAt": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "newSecret123"
                 }
               }
             }
           }
         ],
         "responses": {
+          "200": {
+            "description": "Credential updated",
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          },
+          "201": {
+            "description": "Credential updated",
+            "schema": {
+              "$ref": "#/definitions/Credential"
+            }
+          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -160,6 +226,12 @@
         "responses": {
           "204": {
             "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -191,31 +263,58 @@
           {
             "name": "body",
             "in": "body",
+            "required": true,
             "schema": {
               "type": "object",
+              "required": [
+                "OwnershipName",
+                "WadIDs",
+                "UserID"
+              ],
               "properties": {
                 "OwnershipName": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "Official"
                 },
                 "WadIDs": {
-                  "example": "any"
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "01a1da2e-742a-70c8-95a4-d93b27b117ba"
+                  ]
                 },
                 "UserID": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "01a17d83-59cc-74da-9241-360eb490ed56"
                 },
                 "OwnershipDescription": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "Created by the original authors"
                 }
               }
             }
           }
         ],
         "responses": {
-          "400": {
-            "description": "Bad Request"
+          "201": {
+            "description": "Ownership created",
+            "schema": {
+              "$ref": "#/definitions/Ownership"
+            }
           },
-          "403": {
-            "description": "Forbidden"
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -239,7 +338,16 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Ownership"
+            }
+          },
+          "404": {
+            "description": "Ownership not found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -265,27 +373,54 @@
               "type": "object",
               "properties": {
                 "OwnershipName": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "Official"
                 },
                 "OwnershipDescription": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "Updated description"
                 },
                 "WadIDs": {
-                  "example": "any"
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "example": [
+                    "01a1da2e-742a-70c8-95a4-d93b27b117ba"
+                  ]
                 },
                 "UserID": {
-                  "example": "any"
-                },
-                "createdAt": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "01a17d83-59cc-74da-9241-360eb490ed56"
                 }
               }
             }
           }
         ],
         "responses": {
+          "200": {
+            "description": "Ownership updated",
+            "schema": {
+              "$ref": "#/definitions/Ownership"
+            }
+          },
+          "201": {
+            "description": "Ownership updated",
+            "schema": {
+              "$ref": "#/definitions/Ownership"
+            }
+          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -308,6 +443,12 @@
         "responses": {
           "204": {
             "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -343,31 +484,40 @@
               "type": "object",
               "properties": {
                 "CommentTitle": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "Great map"
                 },
                 "Author": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "doomguy"
                 },
                 "CommentContent": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "Very fun level"
                 },
                 "CommentDate": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "2026-12-01"
                 },
                 "CommentListID": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "01a17d83-59cc-74da-9241-360eb490ed56"
                 },
                 "CommentsID": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "01a17d83-59cc-74da-9241-360eb490ed56"
                 },
                 "CommentLikes": {
-                  "example": "any"
+                  "type": "number",
+                  "example": 0
                 },
                 "CommentStatus": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "published"
                 },
                 "CommentedWAD": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "01a1da2e-742a-70c8-95a4-d93b27b117ba"
                 }
               }
             }
@@ -378,7 +528,10 @@
             "description": "Created"
           },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -405,10 +558,16 @@
             "description": "OK"
           },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -432,6 +591,12 @@
           "204": {
             "description": "No Content"
           },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
           "500": {
             "description": "Internal Server Error"
           }
@@ -451,14 +616,23 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "OK"
+          },
           "201": {
             "description": "Created"
           },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -494,24 +668,34 @@
               "type": "object",
               "properties": {
                 "UserID": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "01a17d83-59cc-74da-9241-360eb490ed56"
                 },
                 "WadID": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "01a1da2e-742a-70c8-95a4-d93b27b117ba"
                 },
                 "WadCommentsTitle": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "Great WAD"
                 },
                 "WadCommentsContent": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "Loved playing this"
                 }
               }
             }
           }
         ],
         "responses": {
+          "201": {
+            "description": "WadComment created"
+          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -537,6 +721,12 @@
           "200": {
             "description": "OK"
           },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
           "500": {
             "description": "Internal Server Error"
           }
@@ -561,27 +751,43 @@
               "type": "object",
               "properties": {
                 "WadID": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "01a1da2e-742a-70c8-95a4-d93b27b117ba"
                 },
                 "UserID": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "01a17d83-59cc-74da-9241-360eb490ed56"
                 },
                 "WadCommentsTitle": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "Updated title"
                 },
                 "WadCommentsContent": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "Updated content"
                 }
               }
             }
           }
         ],
         "responses": {
+          "200": {
+            "description": "WadComment updated"
+          },
+          "201": {
+            "description": "WadComment updated"
+          },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -604,6 +810,12 @@
         "responses": {
           "204": {
             "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -723,6 +935,12 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "Wad updated",
+            "schema": {
+              "$ref": "#/definitions/Wad"
+            }
+          },
           "201": {
             "description": "Wad updated",
             "schema": {
@@ -896,6 +1114,12 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "User updated",
+            "schema": {
+              "$ref": "#/definitions/User"
+            }
+          },
           "201": {
             "description": "User updated",
             "schema": {
@@ -1070,6 +1294,12 @@
         ],
         "responses": {
           "200": {
+            "description": "Category updated",
+            "schema": {
+              "$ref": "#/definitions/Category"
+            }
+          },
+          "201": {
             "description": "Category updated",
             "schema": {
               "$ref": "#/definitions/Category"
@@ -1421,10 +1651,12 @@
               "type": "object",
               "properties": {
                 "EmailAddress": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "user@example.com"
                 },
                 "Password": {
-                  "example": "any"
+                  "type": "string",
+                  "example": "secretPassword123"
                 }
               }
             }
@@ -1435,10 +1667,16 @@
             "description": "OK"
           },
           "400": {
-            "description": "Bad Request"
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
@@ -1465,7 +1703,10 @@
             "description": "OK"
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthorized",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
           },
           "500": {
             "description": "Internal Server Error"
