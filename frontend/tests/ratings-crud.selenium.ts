@@ -1,3 +1,8 @@
+/*
+* Kokkuvõte: Seleniumi UI Crud testid ratings moodulile WadRatings.vue
+* Testib ratings lugemist, uue ratingu lisamist, olemasoleva hinnangu muutmist ja kustutamist.
+*/  
+
 import assert from "node:assert/strict";
 import { Builder, Browser, By, until, WebDriver } from "selenium-webdriver";
 
